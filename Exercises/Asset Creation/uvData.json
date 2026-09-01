@@ -1,0 +1,32 @@
+{
+    "uvs": [
+        {
+            "nameID": 0,
+            "pixelStartX": 0.0078125,
+            "pixelStartY": 0.0078125,
+            "pixelEndY": 0.4921875,
+            "pixelEndX": 0.4921875
+        },
+        {
+            "nameID": 1,
+            "pixelStartX": 0.5078125,
+            "pixelStartY": 0.0078125,
+            "pixelEndY": 0.4921875,
+            "pixelEndX": 0.9921875
+        },
+        {
+            "nameID": 2,
+            "pixelStartX": 0.0078125,
+            "pixelStartY": 0.5078125,
+            "pixelEndY": 0.9921875,
+            "pixelEndX": 0.4921875
+        },
+        {
+            "nameID": 3,
+            "pixelStartX": 0.5078125,
+            "pixelStartY": 0.5078125,
+            "pixelEndY": 0.9921875,
+            "pixelEndX": 0.9921875
+        }
+    ]
+}
