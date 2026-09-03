@@ -110,6 +110,11 @@ public class TerrainGeneration : MonoBehaviour
         List<Vector3> vert = new List<Vector3>(width * depth * vertexMultiplier);
         List<int> indices = new List<int>(width * depth * 6);
         List<Vector2> uvs = new List<Vector2>(width * depth);
+
+        // Load texture set dictionary
+        // ** This could possibly cause conflict with how CreateTextureAtlas is set up, so that might have to move to awake
+        Dictionary<string, TextureUV> textureSets = TextureAtlas.instance.CreateTextureTiles(TextureAtlas.instance.LoadUVCoordinates());
+
         for (int x = 0; x < width; x++)
         {
             for (int z = 0; z < depth; z++)
@@ -129,12 +134,14 @@ public class TerrainGeneration : MonoBehaviour
                     vert.Add(new float3(x + 1, useAltXPlusY, z));  
                     vert.Add(new float3(x + 1, useAltXAndZPlusY, z + 1)); 
                     
-                    // add uv's
+                    // add uv depending on height
                     // remember to give it all 4 sides of the image coords
                     uvs.Add(new Vector2(0.0f,0.0f));
                     uvs.Add(new Vector2(0.0f,1.0f));
                     uvs.Add(new Vector2(1.0f,0.0f));
                     uvs.Add(new Vector2(1.0f,1.0f));
+
+                    
                     
                     // front or top face indices for a quad
                     //0,2,1,0,3,2
