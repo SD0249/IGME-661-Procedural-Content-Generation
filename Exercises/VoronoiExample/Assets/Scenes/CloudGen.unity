@@ -627,6 +627,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fe5475de8b107d47b41f5fbcfad7b22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateCloudImage
+  RandomSeed: 2352
   Width: 500
   Depth: 500
   CloudImage: {fileID: 90398430}

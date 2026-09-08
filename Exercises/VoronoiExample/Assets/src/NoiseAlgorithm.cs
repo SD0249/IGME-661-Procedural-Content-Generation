@@ -361,20 +361,68 @@ public struct NormalizePerlin : IJobParallelFor
     // Normalize all data
     public void Execute(int index)
     {
+        // Original Algorithm
+
         // max and min for perlin alg
-        float highestPoint = 1.0f;
-        float lowestPoint = -1f;
+        //float highestPoint = 1.0f;
+        //float lowestPoint = -1f;
+
         // Normalised max and min we'd like to actually use for indexing into a block array with positive indices
-        float normalisedHeightRange = 1.0f;
-        float normaliseMin = 0.0f;
-        float heightRange = highestPoint - lowestPoint;
-        float normalisedHeight = ((heightMap[index] - lowestPoint) / heightRange) * normalisedHeightRange;
-        heightMap[index] = (normaliseMin + normalisedHeight) * normBias;
-        if (heightMap[index] > 1.0f)
+        //float normalisedHeightRange = 1.0f;
+        //float normaliseMin = 0.0f;
+        //float heightRange = highestPoint - lowestPoint;
+        //float normalisedHeight = ((heightMap[index] - lowestPoint) / heightRange) * normalisedHeightRange;
+        //heightMap[index] = (normaliseMin + normalisedHeight) * normBias;
+        //if (heightMap[index] > 1.0f)
+        //{
+        //    heightMap[index] = 0.99f;
+        //}
+
+        // --------------------------------------------------------------------
+        // Find max and min 
+        float highestPoint = GetMax();
+        float lowestPoint = GetMin();
+
+        // normalize between 0 and 1
+        for(int i = 0; i < heightMap.Length; i++)
         {
-            heightMap[index] = 0.99f;
+            heightMap[i] = (heightMap[i] - lowestPoint) / (highestPoint - lowestPoint);
         }
     }
 
+    private float GetMax()
+    {
+        if (heightMap.Length == 0)
+            return -1.0f;
 
+        float max = 0.0f;
+
+        foreach(float height in heightMap)
+        {
+            if(max < height)
+            {
+                max = height;
+            }
+        }
+
+        return max;
+    } 
+
+    private float GetMin()
+    {
+        if (heightMap.Length == 0)
+            return -1.0f;
+
+        float min = 0.0f;
+
+        foreach(float height in heightMap)
+        {
+            if(min > height)
+            {
+                min = height;
+            }
+        }
+
+        return min;
+    }
 }
