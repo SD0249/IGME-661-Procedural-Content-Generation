@@ -26,8 +26,8 @@ public class SDFFunctions
             for (int y = 0; y < pixelHeight; y++)
             {
                 Vector2 realPoint = new Vector2(x-center.x, y-center.y);
-                //Color color = SDFPentagon(radius, realPoint);
-                Color color = CircleSDF(radius, realPoint);
+                Color color = SDFPentagon(radius, realPoint);
+                // Color color = CircleSDF(radius, realPoint);
                 image.SetPixel(x,y, color);
             }
         }

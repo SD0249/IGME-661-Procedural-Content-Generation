@@ -594,7 +594,7 @@ GameObject:
   - component: {fileID: 1281048333}
   - component: {fileID: 1281048335}
   m_Layer: 0
-  m_Name: Example
+  m_Name: Cloud Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -627,9 +627,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fe5475de8b107d47b41f5fbcfad7b22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateCloudImage
-  RandomSeed: 2352
-  Width: 500
-  Depth: 500
+  RandomSeed: 3
+  Width: 100
+  Depth: 100
+  Frequency: 1
+  Amplitude: 1
+  Lancunarity: 2
+  Gain: 0.5
+  Octaves: 4
+  Scale: 0.005
+  NormalizeBias: 1
+  cloudThreshold: 0.45
   CloudImage: {fileID: 90398430}
 --- !u!1 &1499139971
 GameObject:

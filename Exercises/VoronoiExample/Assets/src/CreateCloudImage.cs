@@ -22,6 +22,11 @@ public class CreateCloudImage : MonoBehaviour
 
     public float NormalizeBias = 1.0f;
 
+    public float cloudThreshold = 0.5f; 
+
+    [Range(1.0f, 4.0f)]
+    public float sharpness = 2.33f;
+
     // Image to store calculations
     public RawImage CloudImage;
 
@@ -62,14 +67,15 @@ public class CreateCloudImage : MonoBehaviour
         //    }
         //}
 
-        // Assign Cloud Density Value to texture pixels
+        // Draw clouds
         for(int i = 0; i < Depth; i++)
         {
             for(int j = 0; j < Width; j++)
             {
-                float densityVal = cloudDensityMap[j * i];
-                Color color = new Color(densityVal, densityVal, densityVal, 1.0f);
-                mTexture.SetPixel(j, i, color);
+                float alpha = Mathf.Max(0, cloudDensityMap[index] - cloudThreshold) / (1.0f - cloudThreshold);
+                float withAlpha = Mathf.Pow(alpha, sharpness);
+                Color cloudColor = new Color(1, 1, 1, withAlpha);
+                mTexture.SetPixel(j, i, cloudColor);
                 index++;
             }
         }

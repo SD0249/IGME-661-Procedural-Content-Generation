@@ -54,7 +54,7 @@ public class CreateVoronoiRegions : MonoBehaviour
             {
                 int region = FindClosestRegion(new Vector2Int(i, j));
                 Vector3 start = new Vector3(i, 0, j);
-                Vector3 end = new Vector3(i - 1, 0, j);
+                Vector3 end = new Vector3(i - 1, 0, j);     // How is start & end defined?
                 if (DrawDebug)
                 {
                     Debug.DrawLine(start, end, mColors[region], 1000);
