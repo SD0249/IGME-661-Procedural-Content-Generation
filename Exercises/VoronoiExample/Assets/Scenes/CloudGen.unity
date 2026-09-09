@@ -628,8 +628,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateCloudImage
   RandomSeed: 3
-  Width: 100
-  Depth: 100
+  Width: 512
+  Depth: 512
   Frequency: 1
   Amplitude: 1
   Lancunarity: 2
@@ -638,6 +638,7 @@ MonoBehaviour:
   Scale: 0.005
   NormalizeBias: 1
   cloudThreshold: 0.45
+  sharpness: 2.33
   CloudImage: {fileID: 90398430}
 --- !u!1 &1499139971
 GameObject:

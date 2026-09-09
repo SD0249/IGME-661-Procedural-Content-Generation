@@ -55,27 +55,31 @@ public class CreateCloudImage : MonoBehaviour
 
         // Make Gradient Image that looks like a sky
         mTexture = new Texture2D(Width, Depth);
-        int index = 0;                                  // Where is this index being used?
-        //for(int i = 0; i < Depth; i++)
-        //{
-        //    for (int j = 0; j < Width; j++)
-        //    {
-        //        float colorAmount = i / (float)Width;
-        //        Color sky = Color.cornflowerBlue * colorAmount + Color.white * (1.0f - colorAmount);
-        //        mTexture.SetPixel(j, i, sky);
-        //        index++;
-        //    }
-        //}
+        int index = 0;                                  
+        for(int i = 0; i < Depth; i++)
+        {
+           for (int j = 0; j < Width; j++)
+           {
+               float colorAmount = i / (float)Width;
+               Color sky = Color.cornflowerBlue * colorAmount + Color.white * (1.0f - colorAmount);
+               mTexture.SetPixel(j, i, sky);
+           }
+        }
 
-        // Draw clouds
+        // Draw clouds & combine the previous sky gradient
         for(int i = 0; i < Depth; i++)
         {
             for(int j = 0; j < Width; j++)
             {
+                // Get previous sky gradient
+                Color skyPixel = mTexture.GetPixel(j, i);
+                // Clip to threshold
                 float alpha = Mathf.Max(0, cloudDensityMap[index] - cloudThreshold) / (1.0f - cloudThreshold);
+                // Raise to a power to sharpen cloud edges
                 float withAlpha = Mathf.Pow(alpha, sharpness);
-                Color cloudColor = new Color(1, 1, 1, withAlpha);
-                mTexture.SetPixel(j, i, cloudColor);
+                Color cloudColor = new Color(1, 1, 1, 1);
+                Color skyColor = skyPixel * (1 - withAlpha) + cloudColor * withAlpha;   // Combine - Linearly interpolate sky & cloud color
+                mTexture.SetPixel(j, i, skyColor);
                 index++;
             }
         }
