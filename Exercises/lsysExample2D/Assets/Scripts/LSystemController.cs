@@ -126,21 +126,51 @@ public class LSystemController : MonoBehaviour {
 
 
         // --------------------------------------------------------------------
-        // Fractal weed Example
+        // Fractal Plant [Context Free L-system(DOL L-system)]
         // --------------------------------------------------------------------
         // Another weed type plant example (e) from Exercise Instruction document page 2
         // Rules: X = 0, F = 1
         // [ = 4, ] = 5
         // + = 2, - = 3
-        iterations = 7; // Override user settings
-        angleToUse = 25.7f;
+        //iterations = 7; // Override user settings
+        //angleToUse = 25.7f;
+        //start.Add(0);
+        //// First rule: X -> F[+X][-X]FX
+        //byte[] firstRule = new byte[] { 1, 4, 2, 0, 5, 4, 3, 0, 5, 1, 0 };
+        //ruleHash.Add((byte)0, firstRule);
+        //// Second rule: F -> FF
+        //byte[] secondRule = new byte[] { 1, 1 };
+        //ruleHash.Add((byte)1, secondRule);
+        //run(iterations);
+
+        //// now print out the time for gen
+        //watch.Stop();
+        //UnityEngine.Debug.Log("Time for generation took: " + watch.ElapsedMilliseconds);
+        //UnityEngine.Debug.Log("Size of lang is: " + lang.Count);
+        //watch.Reset();
+        //// print out the time for display
+        //watch.Start();
+        //vertices = new List<vertexInfo>(lang.Count);
+        //indices = new List<int>(lang.Count);
+        //display3();
+
+        //watch.Stop();
+        //UnityEngine.Debug.Log("Time for display took: " + watch.ElapsedMilliseconds);
+        //UnityEngine.Debug.Log("Count of vertices in list: " + vertices.Count);
+
+
+        // --------------------------------------------------------------------
+        // Another Fractal Plant Example
+        // --------------------------------------------------------------------
+        // Rules: F = 0
+        // [ = 4, ] = 5
+        // + = 2, - = 3
+        iterations = 4; // Override user settings
+        angleToUse = 22.5f;
         start.Add(0);
-        // First rule: X -> F[+X][-X]FX
-        byte[] firstRule = new byte[] { 1, 4, 2, 0, 5, 4, 3, 0, 5, 1, 0 };
+        // First Rule: F -> FF-[-F+F+F]+[+F-F-F]
+        byte[] firstRule = new byte[] { 0, 0, 3, 4, 3, 0, 2, 0, 2, 0, 5, 2, 4, 2, 0, 3, 0, 3, 0, 5 };
         ruleHash.Add((byte)0, firstRule);
-        // Second rule: F -> FF
-        byte[] secondRule = new byte[] { 1, 1 };
-        ruleHash.Add((byte)1, secondRule);
         run(iterations);
 
         // now print out the time for gen
@@ -157,7 +187,6 @@ public class LSystemController : MonoBehaviour {
         watch.Stop();
         UnityEngine.Debug.Log("Time for display took: " + watch.ElapsedMilliseconds);
         UnityEngine.Debug.Log("Count of vertices in list: " + vertices.Count);
-
     }
 
     // Get a rule from a given letter that's in our array
