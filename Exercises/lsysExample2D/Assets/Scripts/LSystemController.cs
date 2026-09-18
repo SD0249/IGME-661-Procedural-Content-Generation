@@ -160,17 +160,24 @@ public class LSystemController : MonoBehaviour {
 
 
         // --------------------------------------------------------------------
-        // Another Fractal Plant Example
+        // Another Fractal Plant Example (d from exercise instruction doc page 2)
         // --------------------------------------------------------------------
-        // Rules: F = 0
+        // Rules: X = 0, F = 1
         // [ = 4, ] = 5
         // + = 2, - = 3
-        iterations = 4; // Override user settings
-        angleToUse = 22.5f;
+        iterations = 7; // Override user settings
+        angleToUse = 25.0f;
         start.Add(0);
-        // First Rule: F -> FF-[-F+F+F]+[+F-F-F]
-        byte[] firstRule = new byte[] { 0, 0, 3, 4, 3, 0, 2, 0, 2, 0, 5, 2, 4, 2, 0, 3, 0, 3, 0, 5 };
+        // First Rule: X -> F[+X]F[-X]+X
+        byte[] firstRule = new byte[] { 1,
+                                        4, 2, 0, 5,
+                                        1,
+                                        4, 3, 0, 5,
+                                        2, 0};
         ruleHash.Add((byte)0, firstRule);
+        // Second Rule: F -> FF
+        byte[] secondRule = new byte[] { 1, 1 };
+        ruleHash.Add((byte)1, secondRule);
         run(iterations);
 
         // now print out the time for gen
