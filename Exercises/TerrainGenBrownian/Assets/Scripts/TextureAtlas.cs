@@ -8,8 +8,6 @@ using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using UnityEditor;
 
-
-
 // NOTE: currently TextureUV isn't being saved outside of the program
 // It would need to be saved to be used in a separate program.
 [System.Serializable]
@@ -74,6 +72,8 @@ public class TextureAtlas
 
         // allocate space for the atlas and file data
         atlas = new Texture2D(atlasWidth, atlasHeight);
+        atlas.filterMode = FilterMode.Point;
+        atlas.wrapMode = TextureWrapMode.Clamp;
         byte[][] fileData = new byte[names.Length][];
 
         // read the file data in parallel
