@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.13296545, g: 0.19145328, b: 0.33962262, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 0ffaa0b7117ba8c47a9d05ae701d4b4d, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 59998d46d34ccf340be71d5a79eec445, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -376,9 +376,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37a6b9e8aa8f64fa7835689775973115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateTextureAtlas
-  DirectoryName: blocks
+  DirectoryName: blocks/Neverland
   OutputFileName: atlas.png
-  ImageSize: 64
+  ImageSize: 2048
 --- !u!4 &1724874480
 Transform:
   m_ObjectHideFlags: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6592cff144e4f049b9ab5479776f005, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RandomSeed: 2352
+  RandomSeed: 5
   Width: 128
   Depth: 128
   MaxHeight: 600

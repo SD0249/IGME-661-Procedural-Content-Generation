@@ -4,9 +4,9 @@ using UnityEngine;
 public class CreateTextureAtlas : MonoBehaviour
 {
     // Name of directory to get files from
-    public string DirectoryName = "blocks";
+    public string DirectoryName = "blocks/Neverland";
     public string OutputFileName = "../atlas.png";
-    public int ImageSize = 64;
+    public int ImageSize = 2048;
     public void Start()
     {
 

@@ -81,7 +81,7 @@ public class TerrainGeneration : MonoBehaviour
         mRealTerrain.transform.position = new Vector3(0, 0, 0);
         MeshRenderer meshRenderer = mRealTerrain.GetComponent<MeshRenderer>();
         MeshFilter meshFilter = mRealTerrain.GetComponent<MeshFilter>();
-        meshRenderer.material = TerrainMaterial;
+        // meshRenderer.material = TerrainMaterial;
         meshFilter.mesh = GenerateTerrainMesh(terrainHeightMap);
         terrainHeightMap.Dispose();
         NoiseAlgorithm.OnExit();
