@@ -347,53 +347,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1724874478
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1724874480}
-  - component: {fileID: 1724874479}
-  m_Layer: 0
-  m_Name: CreateTextureAtlas
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1724874479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1724874478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37a6b9e8aa8f64fa7835689775973115, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreateTextureAtlas
-  DirectoryName: blocks/Neverland
-  OutputFileName: atlas.png
-  ImageSize: 2048
---- !u!4 &1724874480
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1724874478}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 231.21306, y: 55.30245, z: 547.8041}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2092641474
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,7 +356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2092641476}
-  - component: {fileID: 2092641475}
+  - component: {fileID: 2092641477}
   m_Layer: 0
   m_Name: Generator
   m_TagString: Untagged
@@ -411,30 +364,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2092641475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092641474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6592cff144e4f049b9ab5479776f005, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RandomSeed: 5
-  Width: 128
-  Depth: 128
-  MaxHeight: 600
-  TerrainMaterial: {fileID: 2100000, guid: efe5727227351d34fb6fd7600aa11b63, type: 2}
-  Frequency: 1
-  Amplitude: 0.5
-  Lacunarity: 2
-  Gain: 0.5
-  Octaves: 8
-  Scale: 0.002
-  NormalizeBias: 1
 --- !u!4 &2092641476
 Transform:
   m_ObjectHideFlags: 0
@@ -450,6 +379,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2092641477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092641474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebfb0bb82e5f8524896638c5fd9a831e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Generator
+  DirectoryName: blocks/Neverland
+  OutputFileName: ../atlas.png
+  ImageSize: 2048
+  RandomSeed: 5
+  Width: 128
+  Depth: 128
+  MaxHeight: 600
+  TerrainMaterial: {fileID: 2100000, guid: efe5727227351d34fb6fd7600aa11b63, type: 2}
+  Frequency: 1
+  Amplitude: 0.5
+  Lacunarity: 2
+  Gain: 0.5
+  Octaves: 8
+  Scale: 0.002
+  NormalizeBias: 1
 --- !u!1 &2138677391
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,4 +541,3 @@ SceneRoots:
   - {fileID: 2138677393}
   - {fileID: 653260038}
   - {fileID: 2092641476}
-  - {fileID: 1724874480}

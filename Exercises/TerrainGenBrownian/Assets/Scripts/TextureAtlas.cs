@@ -154,6 +154,7 @@ public class TextureAtlas
             // Converts all data from save file to string
             string data = File.ReadAllText(saveFilePath);
             savedUVs = JsonUtility.FromJson<TextureUVDataList>(data);
+            Debug.Log("Saved UV data loaded.");
         }
         else    // Change for it to throw error if that is better design
         {
@@ -173,7 +174,10 @@ public class TextureAtlas
         for(int i = 0; i < data.uvs.Count; i++)
         {
             textureSets.Add(data.uvs[i].textureType, data.uvs[i]);    
+            // Debug.Log(textureSets[data.uvs[i].textureType]);
         }
+
+        Debug.Log("Dictionary Successfully Generated.");
 
         return textureSets;
     }

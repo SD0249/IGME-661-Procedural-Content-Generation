@@ -22,6 +22,8 @@ public class TerrainGeneration : MonoBehaviour
     private GameObject mRealTerrain;
     private NoiseAlgorithm mTerrainNoise;
     private GameObject mLight;
+
+    private Dictionary<string, TextureUV> textureSets;
     
     // code to get rid of fog from: https://forum.unity.com/threads/how-do-i-turn-off-fog-on-a-specific-camera-using-urp.1373826/
     // Unity calls this method automatically when it enables this component
@@ -68,6 +70,11 @@ public class TerrainGeneration : MonoBehaviour
 		// you will always draw one less than the size put in for width and depth
 		Width = Width + 1;
 		Depth = Depth + 1;
+
+         // Load texture set dictionary
+        // ** This could possibly cause conflict with how CreateTextureAtlas is set up, so that might have to move to awake
+        textureSets = TextureAtlas.instance.CreateTextureTiles(TextureAtlas.instance.LoadUVCoordinates());
+
         // create a height map using perlin noise and fractal brownian motion
         mTerrainNoise = new NoiseAlgorithm();
         mTerrainNoise.InitializeNoise(Width, Depth, RandomSeed);
@@ -110,10 +117,6 @@ public class TerrainGeneration : MonoBehaviour
         List<Vector3> vert = new List<Vector3>(width * depth * vertexMultiplier);
         List<int> indices = new List<int>(width * depth * 6);
         List<Vector2> uvs = new List<Vector2>(width * depth);
-
-        // Load texture set dictionary
-        // ** This could possibly cause conflict with how CreateTextureAtlas is set up, so that might have to move to awake
-        Dictionary<string, TextureUV> textureSets = TextureAtlas.instance.CreateTextureTiles(TextureAtlas.instance.LoadUVCoordinates());
 
         for (int x = 0; x < width; x++)
         {
