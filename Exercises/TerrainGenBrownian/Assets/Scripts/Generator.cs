@@ -34,6 +34,8 @@ public class Generator : MonoBehaviour
 
     private Dictionary<string, TextureUV> textureSets;
 
+    public TextureType[] regions;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -158,4 +160,11 @@ public class Generator : MonoBehaviour
        
         return terrainMesh;
     }
+}
+
+[System.Serializable]
+public struct TextureType
+{
+    public string name;
+    public float height;    // Assigned values
 }

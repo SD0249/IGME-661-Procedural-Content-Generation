@@ -11,16 +11,16 @@ public static class MeshGenerator
         float topLeftZ = (height - 1) / 2f;
 
         int meshSimplicationIncrement = (levelOfDetail == 0)? 1: levelOfDetail * 2;
-        int verticesPerLine = (width - 1) / meshSimplicationIncrement + 1;
+        int verticesPerLine = ((width - 1) / meshSimplicationIncrement) + 1;
 
-        MeshData meshData = new MeshData(width, height);
+        MeshData meshData = new MeshData(verticesPerLine, verticesPerLine);
         int vertexIndex = 0;
 
         for(int y = 0; y < height; y += meshSimplicationIncrement) {
             for(int x = 0; x < width; x+= meshSimplicationIncrement) {
                 meshData.vertices[vertexIndex] = new Vector3(topLeftX + x, heightCurve.Evaluate(heightMap[x, y]) * heightMultiplier, topLeftZ - y);
                 meshData.uvs[vertexIndex] = new Vector2(x / (float)width, y / (float)height);                    // Assigned normalized position value of texture map
-                if(x < width - 1 && y < meshSimplicationIncrement)
+                if(x < width - 1 && y < height - 1)
                 {
                     meshData.AddTriangle(vertexIndex, vertexIndex + verticesPerLine + 1, vertexIndex + verticesPerLine);
                     meshData.AddTriangle(vertexIndex + verticesPerLine + 1, vertexIndex , vertexIndex + 1);
