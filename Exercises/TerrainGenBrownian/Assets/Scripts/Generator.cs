@@ -70,6 +70,7 @@ public class Generator : MonoBehaviour
         // create the mesh and set it to the terrain variable
         mRealTerrain = GameObject.CreatePrimitive(PrimitiveType.Cube);
         mRealTerrain.transform.position = new Vector3(0, 0, 0);
+        // Assign TextureAtlas Material to MeshRenderer
         MeshRenderer meshRenderer = mRealTerrain.GetComponent<MeshRenderer>();
         MeshFilter meshFilter = mRealTerrain.GetComponent<MeshFilter>();
         // meshRenderer.material = TerrainMaterial;
@@ -122,7 +123,7 @@ public class Generator : MonoBehaviour
                     vert.Add(new float3(x + 1, useAltXPlusY, z));  
                     vert.Add(new float3(x + 1, useAltXAndZPlusY, z + 1)); 
                     
-                    // add uv depending on height
+                    // add uv depending on height assign uv coordinate 
                     // remember to give it all 4 sides of the image coords
                     uvs.Add(new Vector2(0.0f,0.0f));
                     uvs.Add(new Vector2(0.0f,1.0f));
