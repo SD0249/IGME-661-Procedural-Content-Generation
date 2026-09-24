@@ -32,9 +32,16 @@ public class Generator : MonoBehaviour
     private NoiseAlgorithm mTerrainNoise;
     private GameObject mLight;
 
+    public AnimationCurve heightCurve;
+    private Texture2D textureAtlas;
+
     private Dictionary<string, TextureUV> textureSets;
 
     public TextureType[] regions;
+
+    void OnAwake() {
+        
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,9 +51,10 @@ public class Generator : MonoBehaviour
         // ----------------------------------------------------------
         UnityEngine.Debug.Log("Starting");
 
-        TextureAtlas.instance.CreateAtlasComponentData(DirectoryName, OutputFileName, ImageSize);
+        textureAtlas = TextureAtlas.instance.CreateAtlasComponentData(DirectoryName, OutputFileName, ImageSize);
 
         UnityEngine.Debug.Log("Done with creation of texture atlas.");
+
 
         // ----------------------------------------------------------
         // Terrain Generation
@@ -75,7 +83,8 @@ public class Generator : MonoBehaviour
         // Assign TextureAtlas Material to MeshRenderer
         MeshRenderer meshRenderer = mRealTerrain.GetComponent<MeshRenderer>();
         MeshFilter meshFilter = mRealTerrain.GetComponent<MeshFilter>();
-        // meshRenderer.material = TerrainMaterial;
+        meshRenderer.material = TerrainMaterial;
+        meshRenderer.material.mainTexture = textureAtlas;
         meshFilter.mesh = GenerateTerrainMesh(terrainHeightMap);
         terrainHeightMap.Dispose();
         NoiseAlgorithm.OnExit();
@@ -120,6 +129,12 @@ public class Generator : MonoBehaviour
                     float useAltZPlusY = heightMap[(x) * (depth) + (z + 1)] * height- (MaxHeight/2.0f);
                     float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)] * height- (MaxHeight/2.0f);
                     
+                    // Normalize 
+                    y = heightCurve.Evaluate(y/height);
+                    useAltXPlusY = heightCurve.Evaluate(useAltXPlusY/height);
+                    useAltZPlusY = heightCurve.Evaluate(useAltXPlusY/height);
+                    useAltXAndZPlusY = heightCurve.Evaluate(useAltXAndZPlusY/height);
+
                     vert.Add(new float3(x, y, z));
                     vert.Add(new float3(x, useAltZPlusY, z + 1)); 
                     vert.Add(new float3(x + 1, useAltXPlusY, z));  
@@ -127,12 +142,29 @@ public class Generator : MonoBehaviour
                     
                     // add uv depending on height assign uv coordinate 
                     // remember to give it all 4 sides of the image coords
-                    uvs.Add(new Vector2(0.0f,0.0f));
-                    uvs.Add(new Vector2(0.0f,1.0f));
-                    uvs.Add(new Vector2(1.0f,0.0f));
-                    uvs.Add(new Vector2(1.0f,1.0f));
-
+                    for(int i = 0; i < regions.Length; i++) {
+                        if(heightMap[x * depth + z] < regions[i].height) {
+                            // Retrieve that texture
+                            if(textureSets.ContainsKey(regions[i].name))
+                            {
+                                TextureUV texture = textureSets[regions[i].name];
+                                uvs.Add(new Vector2(texture.pixelStartX, texture.pixelStartY));
+                                uvs.Add(new Vector2(texture.pixelEndX, texture.pixelStartY));
+                                uvs.Add(new Vector2(texture.pixelStartX, texture.pixelEndY));
+                                uvs.Add(new Vector2(texture.pixelEndX, texture.pixelEndY));
+                            }
+                            else
+                            {
+                                Debug.Log(regions[i].name + " is not present in dictionary.");
+                            }
+                            break;
+                        }
+                    }
                     
+                    // uvs.Add(new Vector2(0.0f,0.0f));
+                    // uvs.Add(new Vector2(0.0f,1.0f));
+                    // uvs.Add(new Vector2(1.0f,0.0f));
+                    // uvs.Add(new Vector2(1.0f,1.0f));
                     
                     // front or top face indices for a quad
                     //0,2,1,0,3,2

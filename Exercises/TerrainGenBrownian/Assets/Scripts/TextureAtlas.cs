@@ -38,7 +38,7 @@ public class TextureAtlas
     public static string[] names;
     public static string saveFilePath;
 
-    public void CreateAtlasComponentData(string directoryName, string outputFileName, int imageSize)
+    public Texture2D CreateAtlasComponentData(string directoryName, string outputFileName, int imageSize)
     {
         // Assign save file path
         saveFilePath = "uvData.json";
@@ -133,6 +133,7 @@ public class TextureAtlas
         File.WriteAllText(saveFilePath, serializedData);
         Debug.Log($"Data saved to: {saveFilePath}");
 
+        // Apply atlas
         atlas.alphaIsTransparency = true;
         atlas.Apply();
 
@@ -142,6 +143,8 @@ public class TextureAtlas
         
         // write out the directory it should go into
         Debug.Log(Directory.GetCurrentDirectory() + "/" + outputFileName);
+
+        return atlas;
     }
 
     // Loads UV coordinates from save file
@@ -174,7 +177,7 @@ public class TextureAtlas
         for(int i = 0; i < data.uvs.Count; i++)
         {
             textureSets.Add(data.uvs[i].textureType, data.uvs[i]);    
-            // Debug.Log(textureSets[data.uvs[i].textureType]);
+            Debug.Log(textureSets[data.uvs[i].textureType].textureType);
         }
 
         Debug.Log("Dictionary Successfully Generated.");

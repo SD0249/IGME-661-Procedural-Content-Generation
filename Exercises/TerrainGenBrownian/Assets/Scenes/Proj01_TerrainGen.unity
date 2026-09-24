@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 1
+  m_Fog: 0
   m_FogColor: {r: 0.65080994, g: 0.666729, b: 0.7075472, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.05
@@ -394,18 +394,66 @@ MonoBehaviour:
   DirectoryName: blocks/Neverland
   OutputFileName: ../atlas.png
   ImageSize: 2048
-  RandomSeed: 5
-  Width: 128
-  Depth: 128
-  MaxHeight: 600
-  TerrainMaterial: {fileID: 2100000, guid: efe5727227351d34fb6fd7600aa11b63, type: 2}
+  RandomSeed: 731942
+  Width: 129
+  Depth: 129
+  MaxHeight: 350
+  TerrainMaterial: {fileID: 2100000, guid: d3ef327f361154e7fb089bb776b6fac4, type: 2}
   Frequency: 1
-  Amplitude: 0.5
+  Amplitude: 1
   Lacunarity: 2
   Gain: 0.5
-  Octaves: 8
-  Scale: 0.002
+  Octaves: 4
+  Scale: 0.025
   NormalizeBias: 1
+  heightCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.487192
+      value: 0.066257834
+      inSlope: 0.3602341
+      outSlope: 0.3602341
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.13258664
+      outWeight: 0.09632838
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  regions:
+  - name: blocks/Neverland/Water_B.png
+    height: 0.3
+  - name: blocks/Neverland/Water_C.png
+    height: 0.45
+  - name: blocks/Neverland/Summer_Dirt_A.png
+    height: 0.5
+  - name: blocks/Neverland/Summer_ForestRoad.png
+    height: 0.55
+  - name: blocks/Neverland/Summer_Grass_A.png
+    height: 0.65
+  - name: blocks/Neverland/Summer_Mud_B.png
+    height: 0.8
+  - name: blocks/Neverland/Summer_CrackedRock.png
+    height: 1
 --- !u!1 &2138677391
 GameObject:
   m_ObjectHideFlags: 0
