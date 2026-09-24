@@ -124,22 +124,26 @@ public class Generator : MonoBehaviour
                     // note: since perlin goes up to 1.0 multiplying by a height will tend to set
                     // the average around maxheight/2. We remove most of that extra by subtracting maxheight/2
                     // so our ground isn't always way up in the air
-                    float y = heightMap[(x) * (depth) + (z)] * height - (MaxHeight/2.0f);
-                    float useAltXPlusY = heightMap[(x + 1) * (depth) + (z)] * height - (MaxHeight/2.0f);
-                    float useAltZPlusY = heightMap[(x) * (depth) + (z + 1)] * height- (MaxHeight/2.0f);
-                    float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)] * height- (MaxHeight/2.0f);
-                    
-                    // Normalize 
-                    y = heightCurve.Evaluate(y/height);
-                    useAltXPlusY = heightCurve.Evaluate(useAltXPlusY/height);
-                    useAltZPlusY = heightCurve.Evaluate(useAltXPlusY/height);
-                    useAltXAndZPlusY = heightCurve.Evaluate(useAltXAndZPlusY/height);
+                    //float y = heightMap[(x) * (depth) + (z)] * height - (MaxHeight / 2.0f);
+                    //float useAltXPlusY = heightMap[(x + 1) * (depth) + (z)] * height - (MaxHeight / 2.0f);
+                    //float useAltZPlusY = heightMap[(x) * (depth) + (z + 1)] * height - (MaxHeight / 2.0f);
+                    //float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)] * height - (MaxHeight / 2.0f);
+
+                    float y = heightCurve.Evaluate(heightMap[(x) * (depth) + (z)]);
+                    float useAltXPlusY = heightCurve.Evaluate(heightMap[(x + 1) * (depth) + (z)]);
+                    float useAltZPlusY = heightCurve.Evaluate(heightMap[(x) * (depth) + (z + 1)]);
+                    float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)];
+
+                    y = y * height - (MaxHeight / 2.0f);
+                    useAltXPlusY = useAltXPlusY * height - (MaxHeight / 2.0f);
+                    useAltZPlusY = useAltZPlusY * height - (MaxHeight / 2.0f);
+                    useAltXAndZPlusY = useAltXAndZPlusY * height - (MaxHeight / 2.0f);
 
                     vert.Add(new float3(x, y, z));
                     vert.Add(new float3(x, useAltZPlusY, z + 1)); 
                     vert.Add(new float3(x + 1, useAltXPlusY, z));  
-                    vert.Add(new float3(x + 1, useAltXAndZPlusY, z + 1)); 
-                    
+                    vert.Add(new float3(x + 1, useAltXAndZPlusY, z + 1));
+
                     // add uv depending on height assign uv coordinate 
                     // remember to give it all 4 sides of the image coords
                     for(int i = 0; i < regions.Length; i++) {

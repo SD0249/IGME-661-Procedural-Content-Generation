@@ -2,7 +2,7 @@
     "uvs": [
         {
             "nameID": 0,
-            "textureType": "blocks/Neverland/Cave_Magma.png",
+            "textureType": "blocks/Neverland\\Cave_Magma.png",
             "pixelStartX": 0.0001220703125,
             "pixelStartY": 0.0001220703125,
             "pixelEndY": 0.2498779296875,
@@ -10,7 +10,7 @@
         },
         {
             "nameID": 1,
-            "textureType": "blocks/Neverland/Desert_Cliff.png",
+            "textureType": "blocks/Neverland\\Desert_Cliff.png",
             "pixelStartX": 0.2501220703125,
             "pixelStartY": 0.0001220703125,
             "pixelEndY": 0.2498779296875,
@@ -18,7 +18,7 @@
         },
         {
             "nameID": 2,
-            "textureType": "blocks/Neverland/Desert_CracedMud.png",
+            "textureType": "blocks/Neverland\\Desert_CracedMud.png",
             "pixelStartX": 0.5001220703125,
             "pixelStartY": 0.0001220703125,
             "pixelEndY": 0.2498779296875,
@@ -26,7 +26,7 @@
         },
         {
             "nameID": 3,
-            "textureType": "blocks/Neverland/Summer_CrackedRock.png",
+            "textureType": "blocks/Neverland\\Summer_CrackedRock.png",
             "pixelStartX": 0.7501220703125,
             "pixelStartY": 0.0001220703125,
             "pixelEndY": 0.2498779296875,
@@ -34,7 +34,7 @@
         },
         {
             "nameID": 4,
-            "textureType": "blocks/Neverland/Summer_Dirt_A.png",
+            "textureType": "blocks/Neverland\\Summer_Dirt_A.png",
             "pixelStartX": 0.0001220703125,
             "pixelStartY": 0.2501220703125,
             "pixelEndY": 0.4998779296875,
@@ -42,7 +42,7 @@
         },
         {
             "nameID": 5,
-            "textureType": "blocks/Neverland/Summer_Flowers.png",
+            "textureType": "blocks/Neverland\\Summer_Flowers.png",
             "pixelStartX": 0.2501220703125,
             "pixelStartY": 0.2501220703125,
             "pixelEndY": 0.4998779296875,
@@ -50,7 +50,7 @@
         },
         {
             "nameID": 6,
-            "textureType": "blocks/Neverland/Summer_ForestRoad.png",
+            "textureType": "blocks/Neverland\\Summer_ForestRoad.png",
             "pixelStartX": 0.5001220703125,
             "pixelStartY": 0.2501220703125,
             "pixelEndY": 0.4998779296875,
@@ -58,7 +58,7 @@
         },
         {
             "nameID": 7,
-            "textureType": "blocks/Neverland/Summer_Grass_A.png",
+            "textureType": "blocks/Neverland\\Summer_Grass_A.png",
             "pixelStartX": 0.7501220703125,
             "pixelStartY": 0.2501220703125,
             "pixelEndY": 0.4998779296875,
@@ -66,7 +66,7 @@
         },
         {
             "nameID": 8,
-            "textureType": "blocks/Neverland/Summer_Moss.png",
+            "textureType": "blocks/Neverland\\Summer_Moss.png",
             "pixelStartX": 0.0001220703125,
             "pixelStartY": 0.5001220703125,
             "pixelEndY": 0.7498779296875,
@@ -74,7 +74,7 @@
         },
         {
             "nameID": 9,
-            "textureType": "blocks/Neverland/Summer_Mud_B.png",
+            "textureType": "blocks/Neverland\\Summer_Mud_B.png",
             "pixelStartX": 0.2501220703125,
             "pixelStartY": 0.5001220703125,
             "pixelEndY": 0.7498779296875,
@@ -82,7 +82,7 @@
         },
         {
             "nameID": 10,
-            "textureType": "blocks/Neverland/Summer_RiverPebbles.png",
+            "textureType": "blocks/Neverland\\Summer_RiverPebbles.png",
             "pixelStartX": 0.5001220703125,
             "pixelStartY": 0.5001220703125,
             "pixelEndY": 0.7498779296875,
@@ -90,7 +90,7 @@
         },
         {
             "nameID": 11,
-            "textureType": "blocks/Neverland/Water_A.png",
+            "textureType": "blocks/Neverland\\Water_A.png",
             "pixelStartX": 0.7501220703125,
             "pixelStartY": 0.5001220703125,
             "pixelEndY": 0.7498779296875,
@@ -98,7 +98,7 @@
         },
         {
             "nameID": 12,
-            "textureType": "blocks/Neverland/Water_B.png",
+            "textureType": "blocks/Neverland\\Water_B.png",
             "pixelStartX": 0.0001220703125,
             "pixelStartY": 0.7501220703125,
             "pixelEndY": 0.9998779296875,
@@ -106,7 +106,7 @@
         },
         {
             "nameID": 13,
-            "textureType": "blocks/Neverland/Water_C.png",
+            "textureType": "blocks/Neverland\\Water_C.png",
             "pixelStartX": 0.2501220703125,
             "pixelStartY": 0.7501220703125,
             "pixelEndY": 0.9998779296875,
@@ -114,7 +114,7 @@
         },
         {
             "nameID": 14,
-            "textureType": "blocks/Neverland/Water_D.png",
+            "textureType": "blocks/Neverland\\Water_D.png",
             "pixelStartX": 0.5001220703125,
             "pixelStartY": 0.7501220703125,
             "pixelEndY": 0.9998779296875,
@@ -122,7 +122,7 @@
         },
         {
             "nameID": 15,
-            "textureType": "blocks/Neverland/Winter_IceCliff.png",
+            "textureType": "blocks/Neverland\\Winter_IceCliff.png",
             "pixelStartX": 0.7501220703125,
             "pixelStartY": 0.7501220703125,
             "pixelEndY": 0.9998779296875,
