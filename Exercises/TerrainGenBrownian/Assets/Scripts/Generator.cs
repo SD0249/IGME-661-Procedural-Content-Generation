@@ -51,8 +51,8 @@ public class Generator : MonoBehaviour
     void Start()
     {
         // Derive deterministic offsets from RandomSeed
-        float seedOffsetX = RandomSeed * 1000.0f;
-        float seedOffsetZ = RandomSeed * 2000.0f;
+        float seedOffsetX = (RandomSeed * 15731) % 50000;
+        float seedOffsetZ = (RandomSeed * 789221) % 50000;
         // UnityEngine.Random.InitState(RandomSeed);
         // seedOffsetX = UnityEngine.Random.Range(0f, 99999f);
         // seedOffsetZ = UnityEngine.Random.Range(0f, 99999f);
@@ -220,6 +220,7 @@ public class Generator : MonoBehaviour
         return terrainMesh;
     }
 
+    // To give the 'NeverLand' feel, some values are manually adjusted to create the mountain in the middle
     public float GetHeight(int worldX, int worldZ)
     {
         // Use world coordinates with scale so noise transitions smoothly across chunks
@@ -231,6 +232,18 @@ public class Generator : MonoBehaviour
         // Island Falloff mask based on total world map size
         int totalWorldWidth = numChunksX * chunkSize;
         int totalWorldDepth = numChunksZ * chunkSize;
+
+        // Center coordinates 
+        float dx = (worldX/(float)totalWorldWidth) * 2.0f - 1.0f;
+        float dz = (worldX/(float)totalWorldDepth) * 2.0f - 1.0f;
+        float distFromCenter = Mathf.Sqrt(dx*dx + dz * dz);
+
+        // Create natural hill in center 
+        float centerHill = Mathf.Clamp01(1.0f - distFromCenter);
+
+        // Combine Perlin noise with central hill weight
+        float result = (perlinValue * 0.5f) + (centerHill * 0.5f);
+
         float falloff = CalculateIslandFalloff(worldX, worldZ, totalWorldWidth, totalWorldDepth);
 
         return Mathf.Clamp01(perlinValue * falloff);
@@ -246,14 +259,12 @@ public class Generator : MonoBehaviour
         float distance = Mathf.Sqrt(dx * dx + dz * dz);
 
         // Keep center completely flat and fall off sharply near outer border
-        // float islandRadius = 0.65f;                 // Portion of Neverland Island
-        // if(distance < islandRadius) return 1.0f;
+        float islandRadius = 0.65f;                 // Portion of Neverland Island
+        if(distance < islandRadius) return 1.0f;
 
-        // Smooth falloff curve pushing outer edge values to 0 
-        float falloff = Mathf.Pow(distance, 3.0f) / (Mathf.Pow(distance, 3.0f) + Mathf.Pow(1.5f - 1.5f * distance, 3.0f));
-
-        // Return inverted factor so 1 is Island Center and 0 is Ocean Border
-        return Mathf.Clamp01(1.0f - falloff);
+        // Smooth dropoff from coastal edge to ocean boundary
+        float falloff = (distance - islandRadius) / (1.0f - islandRadius);
+        return Mathf.Clamp01(1.0f - Mathf.SmoothStep(0f, 1f, falloff));
     }
 }
 

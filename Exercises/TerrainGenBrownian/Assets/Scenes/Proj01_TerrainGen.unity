@@ -15,7 +15,7 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.65080994, g: 0.666729, b: 0.7075472, a: 1}
+  m_FogColor: {r: 0.8584906, g: 0.8584906, b: 0.8584906, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.05
   m_LinearFogStart: 0
@@ -395,9 +395,9 @@ MonoBehaviour:
   OutputFileName: ../atlas.png
   ImageSize: 2048
   chunkSize: 100
-  numChunksX: 4
-  numChunksZ: 4
-  RandomSeed: 5
+  numChunksX: 12
+  numChunksZ: 12
+  RandomSeed: 700
   Width: 129
   Depth: 129
   MaxHeight: 50
@@ -407,7 +407,7 @@ MonoBehaviour:
   Lacunarity: 2
   Gain: 0.5
   Octaves: 3
-  Scale: 0.008
+  Scale: 0.0018
   NormalizeBias: 1
   heightCurve:
     serializedVersion: 2
@@ -431,8 +431,8 @@ MonoBehaviour:
       inWeight: 0.15446566
       outWeight: 0.6433068
     - serializedVersion: 3
-      time: 0.34978342
-      value: 0.49313533
+      time: 0.5602511
+      value: 0.48598674
       inSlope: 0.035036623
       outSlope: 0.035036623
       tangentMode: 0
@@ -440,8 +440,8 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.09230175
     - serializedVersion: 3
-      time: 0.8935943
-      value: 0.49849844
+      time: 0.75107723
+      value: 0.49135733
       inSlope: 0.06896836
       outSlope: 0.06896836
       tangentMode: 0
@@ -464,15 +464,15 @@ MonoBehaviour:
   - name: blocks/Neverland/Water_B.png
     height: 0.2
   - name: blocks/Neverland/Water_C.png
-    height: 0.3
+    height: 0.32
   - name: blocks/Neverland/Summer_Dirt_A.png
-    height: 0.38
+    height: 0.35
   - name: blocks/Neverland/Summer_ForestRoad.png
-    height: 0.4
+    height: 0.38
   - name: blocks/Neverland/Summer_Grass_A.png
-    height: 0.85
+    height: 0.8
   - name: blocks/Neverland/Summer_Mud_B.png
-    height: 0.92
+    height: 0.9
   - name: blocks/Neverland/Summer_CrackedRock.png
     height: 1
 --- !u!1 &2138677391
