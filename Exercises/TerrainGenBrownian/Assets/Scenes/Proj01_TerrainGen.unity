@@ -394,17 +394,20 @@ MonoBehaviour:
   DirectoryName: blocks/Neverland
   OutputFileName: ../atlas.png
   ImageSize: 2048
+  chunkSize: 100
+  numChunksX: 4
+  numChunksZ: 4
   RandomSeed: 5
   Width: 129
   Depth: 129
-  MaxHeight: 300
+  MaxHeight: 50
   TerrainMaterial: {fileID: 2100000, guid: d3ef327f361154e7fb089bb776b6fac4, type: 2}
   Frequency: 1
   Amplitude: 1
   Lacunarity: 2
   Gain: 0.5
-  Octaves: 4
-  Scale: 0.025
+  Octaves: 3
+  Scale: 0.008
   NormalizeBias: 1
   heightCurve:
     serializedVersion: 2
@@ -419,14 +422,32 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.487192
-      value: 0.066257834
-      inSlope: 0.3602341
-      outSlope: 0.3602341
+      time: 0.29900602
+      value: 0.0019802577
+      inSlope: 0.047586113
+      outSlope: 0.047586113
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.13258664
-      outWeight: 0.09632838
+      inWeight: 0.15446566
+      outWeight: 0.6433068
+    - serializedVersion: 3
+      time: 0.34978342
+      value: 0.49313533
+      inSlope: 0.035036623
+      outSlope: 0.035036623
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.09230175
+    - serializedVersion: 3
+      time: 0.8935943
+      value: 0.49849844
+      inSlope: 0.06896836
+      outSlope: 0.06896836
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.52905375
     - serializedVersion: 3
       time: 1
       value: 1
@@ -440,19 +461,19 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   regions:
-  - name: blocks/Neverland\Water_B.png
+  - name: blocks/Neverland/Water_B.png
     height: 0.2
-  - name: blocks/Neverland\Water_C.png
+  - name: blocks/Neverland/Water_C.png
     height: 0.3
-  - name: blocks/Neverland\Summer_Dirt_A.png
-    height: 0.42
-  - name: blocks/Neverland\Summer_ForestRoad.png
-    height: 0.5
-  - name: blocks/Neverland\Summer_Grass_A.png
-    height: 0.68
-  - name: blocks/Neverland\Summer_Mud_B.png
-    height: 0.82
-  - name: blocks/Neverland\Summer_CrackedRock.png
+  - name: blocks/Neverland/Summer_Dirt_A.png
+    height: 0.38
+  - name: blocks/Neverland/Summer_ForestRoad.png
+    height: 0.4
+  - name: blocks/Neverland/Summer_Grass_A.png
+    height: 0.85
+  - name: blocks/Neverland/Summer_Mud_B.png
+    height: 0.92
+  - name: blocks/Neverland/Summer_CrackedRock.png
     height: 1
 --- !u!1 &2138677391
 GameObject:

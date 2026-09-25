@@ -15,11 +15,17 @@ public class Generator : MonoBehaviour
     public int ImageSize = 2048;
 
     // ** Fields for Terrain Generation
+
+    public int chunkSize = 32;
+    public int numChunksX = 4; 
+    public int numChunksZ = 4;
+
     public int RandomSeed;
     public int Width; 
     public int Depth;
     public int MaxHeight;
     public Material TerrainMaterial;
+
     public float Frequency = 1.0f;
     public float Amplitude = 0.5f;
     public float Lacunarity = 2.0f;
@@ -31,6 +37,8 @@ public class Generator : MonoBehaviour
     private GameObject mRealTerrain;
     private NoiseAlgorithm mTerrainNoise;
     private GameObject mLight;
+    private float seedOffsetX;
+    private float seedOffsetZ;
 
     public AnimationCurve heightCurve;
     private Texture2D textureAtlas;
@@ -39,13 +47,16 @@ public class Generator : MonoBehaviour
 
     public TextureType[] regions;
 
-    void OnAwake() {
-        
-    }
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Derive deterministic offsets from RandomSeed
+        float seedOffsetX = RandomSeed * 1000.0f;
+        float seedOffsetZ = RandomSeed * 2000.0f;
+        // UnityEngine.Random.InitState(RandomSeed);
+        // seedOffsetX = UnityEngine.Random.Range(0f, 99999f);
+        // seedOffsetZ = UnityEngine.Random.Range(0f, 99999f);
+
         // ----------------------------------------------------------
         // TextureAtlas Generation
         // ----------------------------------------------------------
@@ -59,9 +70,6 @@ public class Generator : MonoBehaviour
         // ----------------------------------------------------------
         // Terrain Generation
         // ----------------------------------------------------------
-        // since we're drawing quads we need an extra dimension of variables to account for
-		// the end of the quad square. You can't make a quad if x or y are 1 otherwise and
-		// you will always draw one less than the size put in for width and depth
 		Width = Width + 1;
 		Depth = Depth + 1;
 
@@ -69,25 +77,47 @@ public class Generator : MonoBehaviour
         // ** This could possibly cause conflict with how CreateTextureAtlas is set up, so that might have to move to awake
         textureSets = TextureAtlas.instance.CreateTextureTiles(TextureAtlas.instance.LoadUVCoordinates());
 
+        // Generate All chunks
+        for(int x = 0; x < numChunksX; x++)
+        {
+            for(int z = 0; z < numChunksZ; z++)
+            {
+                // Create GameObject for each chunk
+                GameObject chunk = new GameObject($"Chunk[{x},{z}]");
+
+                // Position chunk in world space
+                chunk.transform.position = new Vector3(x * chunkSize, 0, z * chunkSize);
+                chunk.transform.parent = this.transform;
+
+                MeshRenderer meshRenderer = chunk.AddComponent<MeshRenderer>();
+                MeshFilter meshFilter = chunk.AddComponent<MeshFilter>();
+                meshRenderer.material = TerrainMaterial;
+                meshRenderer.material.mainTexture = textureAtlas;
+
+                // Pass chunk coordinate and generate terrain chunk mesh
+                meshFilter.mesh = GenerateTerrainMesh(x, z, chunkSize);
+            }
+        }
+
         // create a height map using perlin noise and fractal brownian motion
-        mTerrainNoise = new NoiseAlgorithm();
-        mTerrainNoise.InitializeNoise(Width, Depth, RandomSeed);
-        mTerrainNoise.InitializePerlinNoise(Frequency, Amplitude, Octaves, 
-            Lacunarity, Gain, Scale, NormalizeBias);
-        NativeArray<float> terrainHeightMap = new NativeArray<float>((Width) * (Depth), Allocator.Persistent);
-        mTerrainNoise.setNoise(terrainHeightMap, 0, 0);
+        // mTerrainNoise = new NoiseAlgorithm();
+        // mTerrainNoise.InitializeNoise(Width, Depth, RandomSeed);
+        // mTerrainNoise.InitializePerlinNoise(Frequency, Amplitude, Octaves, 
+        //     Lacunarity, Gain, Scale, NormalizeBias);
+        // NativeArray<float> terrainHeightMap = new NativeArray<float>((Width) * (Depth), Allocator.Persistent);
+        // mTerrainNoise.setNoise(terrainHeightMap, 0, 0);
         
-        // create the mesh and set it to the terrain variable
-        mRealTerrain = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        mRealTerrain.transform.position = new Vector3(0, 0, 0);
-        // Assign TextureAtlas Material to MeshRenderer
-        MeshRenderer meshRenderer = mRealTerrain.GetComponent<MeshRenderer>();
-        MeshFilter meshFilter = mRealTerrain.GetComponent<MeshFilter>();
-        meshRenderer.material = TerrainMaterial;
-        meshRenderer.material.mainTexture = textureAtlas;
-        meshFilter.mesh = GenerateTerrainMesh(terrainHeightMap);
-        terrainHeightMap.Dispose();
-        NoiseAlgorithm.OnExit();
+        // // create the mesh and set it to the terrain variable
+        // mRealTerrain = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        // mRealTerrain.transform.position = new Vector3(0, 0, 0);
+        // // Assign TextureAtlas Material to MeshRenderer
+        // MeshRenderer meshRenderer = mRealTerrain.GetComponent<MeshRenderer>();
+        // MeshFilter meshFilter = mRealTerrain.GetComponent<MeshFilter>();
+        // meshRenderer.material = TerrainMaterial;
+        // meshRenderer.material.mainTexture = textureAtlas;
+        // meshFilter.mesh = GenerateTerrainMesh(terrainHeightMap);
+        // terrainHeightMap.Dispose();
+        // NoiseAlgorithm.OnExit();
     }
 
     // Update is called once per frame
@@ -102,8 +132,10 @@ public class Generator : MonoBehaviour
     // perlin noise
     // makes a quad and connects it with the next quad
     // uses whatever texture the material is given
-    public Mesh GenerateTerrainMesh(NativeArray<float> heightMap)
+    public Mesh GenerateTerrainMesh(int chunkX, int chunkZ, int chunkSize)
     {
+        int numVerticesPerSide = chunkSize + 1;
+
         int width = Width, depth = Depth;
         int height = MaxHeight;
         int indicesIndex = 0;
@@ -115,39 +147,35 @@ public class Generator : MonoBehaviour
         List<int> indices = new List<int>(width * depth * 6);
         List<Vector2> uvs = new List<Vector2>(width * depth);
 
-        for (int x = 0; x < width; x++)
+        for (int x = 0; x < chunkSize; x++)
         {
-            for (int z = 0; z < depth; z++)
+            for (int z = 0; z < chunkSize; z++)
             {
-                if (x < (width - 1) && z < (depth - 1))
-                {
-                    // note: since perlin goes up to 1.0 multiplying by a height will tend to set
-                    // the average around maxheight/2. We remove most of that extra by subtracting maxheight/2
-                    // so our ground isn't always way up in the air
-                    //float y = heightMap[(x) * (depth) + (z)] * height - (MaxHeight / 2.0f);
-                    //float useAltXPlusY = heightMap[(x + 1) * (depth) + (z)] * height - (MaxHeight / 2.0f);
-                    //float useAltZPlusY = heightMap[(x) * (depth) + (z + 1)] * height - (MaxHeight / 2.0f);
-                    //float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)] * height - (MaxHeight / 2.0f);
+                // Compute global world coordinates for heightMap lookup 
+                    int worldX = (chunkX * chunkSize) + x;
+                    int worldZ = (chunkZ * chunkSize) + z;
 
-                    float y = heightCurve.Evaluate(heightMap[(x) * (depth) + (z)]);
-                    float useAltXPlusY = heightCurve.Evaluate(heightMap[(x + 1) * (depth) + (z)]);
-                    float useAltZPlusY = heightCurve.Evaluate(heightMap[(x) * (depth) + (z + 1)]);
-                    float useAltXAndZPlusY = heightMap[(x + 1) * (depth) + (z + 1)];
+                    // Fetch height values using Global coordinates
+                    float rawY00 = GetHeight(worldX, worldZ);
+                    float rawY01 = GetHeight(worldX, worldZ + 1);
+                    float rawY10 = GetHeight(worldX + 1, worldZ);
+                    float rawY11 = GetHeight(worldX + 1, worldZ + 1);
 
-                    y = y * height - (MaxHeight / 2.0f);
-                    useAltXPlusY = useAltXPlusY * height - (MaxHeight / 2.0f);
-                    useAltZPlusY = useAltZPlusY * height - (MaxHeight / 2.0f);
-                    useAltXAndZPlusY = useAltXAndZPlusY * height - (MaxHeight / 2.0f);
+                    // Evaluate the height map value using height curve to control the height of it and normalize it
+                    float y00 = heightCurve.Evaluate(rawY00) * height - (MaxHeight/2.0f);
+                    float y01 = heightCurve.Evaluate(rawY01) * height - (MaxHeight/2.0f);
+                    float y10 = heightCurve.Evaluate(rawY10) * height - (MaxHeight/2.0f);
+                    float y11 = heightCurve.Evaluate(rawY11) * height - (MaxHeight/2.0f);
+                    
+                    vert.Add(new float3(x, y00, z));    
+                    vert.Add(new float3(x, y01, z + 1)); 
+                    vert.Add(new float3(x + 1, y10, z));  
+                    vert.Add(new float3(x + 1, y11, z + 1));
 
-                    vert.Add(new float3(x, y, z));
-                    vert.Add(new float3(x, useAltZPlusY, z + 1)); 
-                    vert.Add(new float3(x + 1, useAltXPlusY, z));  
-                    vert.Add(new float3(x + 1, useAltXAndZPlusY, z + 1));
-
-                    // add uv depending on height assign uv coordinate 
-                    // remember to give it all 4 sides of the image coords
+                    // Assign Region UVs based on noise depth
+                    float quadNoise = rawY00;
                     for(int i = 0; i < regions.Length; i++) {
-                        if(heightMap[x * depth + z] < regions[i].height) {
+                        if(quadNoise < regions[i].height) {
                             // Retrieve that texture
                             if(textureSets.ContainsKey(regions[i].name))
                             {
@@ -165,22 +193,17 @@ public class Generator : MonoBehaviour
                         }
                     }
                     
-                    // uvs.Add(new Vector2(0.0f,0.0f));
-                    // uvs.Add(new Vector2(0.0f,1.0f));
-                    // uvs.Add(new Vector2(1.0f,0.0f));
-                    // uvs.Add(new Vector2(1.0f,1.0f));
-                    
-                    // front or top face indices for a quad
-                    //0,2,1,0,3,2
+                    // Triangle 1
                     indices.Add(vertexIndex);
                     indices.Add(vertexIndex + 1);
                     indices.Add(vertexIndex + 2);
-                    indices.Add(vertexIndex + 3);
+
+                    // Triangle 2
                     indices.Add(vertexIndex + 2);
                     indices.Add(vertexIndex + 1);
+                    indices.Add(vertexIndex + 3);
                     indicesIndex += 6;
                     vertexIndex += vertexMultiplier;
-                }
             }
 
         }
@@ -195,6 +218,42 @@ public class Generator : MonoBehaviour
         terrainMesh.RecalculateBounds();
        
         return terrainMesh;
+    }
+
+    public float GetHeight(int worldX, int worldZ)
+    {
+        // Use world coordinates with scale so noise transitions smoothly across chunks
+        float sampleX = (worldX * Scale) + seedOffsetX;
+        float sampleZ = (worldZ * Scale) + seedOffsetZ;
+
+        float perlinValue = Mathf.PerlinNoise(sampleX, sampleZ);
+
+        // Island Falloff mask based on total world map size
+        int totalWorldWidth = numChunksX * chunkSize;
+        int totalWorldDepth = numChunksZ * chunkSize;
+        float falloff = CalculateIslandFalloff(worldX, worldZ, totalWorldWidth, totalWorldDepth);
+
+        return Mathf.Clamp01(perlinValue * falloff);
+    }
+
+    float CalculateIslandFalloff(int x, int z, int width, int depth)
+    {
+        // Convert current to a range from -1 to 1 relative to the center
+        float dx = (x / (float)width) * 2.0f - 1.0f;
+        float dz = (z / (float)depth) * 2.0f - 1.0f;
+
+        // Measure Radius distance from the map center
+        float distance = Mathf.Sqrt(dx * dx + dz * dz);
+
+        // Keep center completely flat and fall off sharply near outer border
+        // float islandRadius = 0.65f;                 // Portion of Neverland Island
+        // if(distance < islandRadius) return 1.0f;
+
+        // Smooth falloff curve pushing outer edge values to 0 
+        float falloff = Mathf.Pow(distance, 3.0f) / (Mathf.Pow(distance, 3.0f) + Mathf.Pow(1.5f - 1.5f * distance, 3.0f));
+
+        // Return inverted factor so 1 is Island Center and 0 is Ocean Border
+        return Mathf.Clamp01(1.0f - falloff);
     }
 }
 
