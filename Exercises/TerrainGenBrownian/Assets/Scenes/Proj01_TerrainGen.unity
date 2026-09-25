@@ -395,8 +395,8 @@ MonoBehaviour:
   OutputFileName: ../atlas.png
   ImageSize: 2048
   chunkSize: 100
-  numChunksX: 12
-  numChunksZ: 12
+  numChunksX: 20
+  numChunksZ: 20
   RandomSeed: 700
   Width: 129
   Depth: 129
@@ -407,7 +407,7 @@ MonoBehaviour:
   Lacunarity: 2
   Gain: 0.5
   Octaves: 3
-  Scale: 0.0018
+  Scale: 0.003
   NormalizeBias: 1
   heightCurve:
     serializedVersion: 2
