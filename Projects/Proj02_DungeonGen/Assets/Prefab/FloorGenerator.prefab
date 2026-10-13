@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1021483913857316997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3844893079745063918}
+  - component: {fileID: 8040372602061213871}
+  m_Layer: 0
+  m_Name: FloorGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3844893079745063918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021483913857316997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.04709, y: 1.55723, z: -8.20403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8040372602061213871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021483913857316997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0482fdace1d459e881902ba2867847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Generator
+  gridSize: {x: 15, y: 15}
+  tileSize: 2
+  tiles:
+  - {fileID: 11400000, guid: c21b1eba75b1b46a0b25cb5d7e6f6885, type: 2}
+  - {fileID: 11400000, guid: 7c42397e4bba547688c3329e0d6dad5b, type: 2}
+  - {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
+  - {fileID: 11400000, guid: b1dd82511775943e3a5330d5e1caf742, type: 2}
+  - {fileID: 11400000, guid: 04b1c3f9f285a4a7cae973af307bb7fd, type: 2}
+  stairDownTile: {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
+  stairUpTile: {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
+  baseFloorPrefab: {fileID: 5667404845841447994, guid: 708f19099163b4fb0b9fd23864fe8691, type: 3}

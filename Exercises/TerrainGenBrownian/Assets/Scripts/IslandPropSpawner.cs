@@ -28,7 +28,7 @@ public class IslandPropSpawner : MonoBehaviour
             DestroyImmediate(existingContainer.gameObject);
         }
 
-        // Fallback check: Clear any direct children just in case
+        // Fallback check - Clear any direct children just in case
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
             DestroyImmediate(transform.GetChild(i).gameObject);

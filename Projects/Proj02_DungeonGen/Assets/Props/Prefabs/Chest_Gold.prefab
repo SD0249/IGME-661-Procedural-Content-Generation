@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4465286786003865928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7782713786515315470}
+  m_Layer: 0
+  m_Name: Chest_Gold
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7782713786515315470
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4465286786003865928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.326777, y: 0, z: 6.934337}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1931834997402124076}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2109365558208059591
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7782713786515315470}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      propertyPath: m_Name
+      value: Chest_Gold
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5481095547957877325, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6839459697512042422}
+    - targetCorrespondingSourceObject: {fileID: -9048784500334463732, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 764535296335308393}
+  m_SourcePrefab: {fileID: 100100000, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+--- !u!4 &1931834997402124076 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+  m_PrefabInstance: {fileID: 2109365558208059591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2245531206356544971 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -9048784500334463732, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+  m_PrefabInstance: {fileID: 2109365558208059591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &764535296335308393
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2245531206356544971}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.011793179, y: 0.007828308, z: 0.003722583}
+  m_Center: {x: -0.0000000016298145, y: -0.0035398535, z: 0.0018612907}
+--- !u!1 &5860655983015903882 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5481095547957877325, guid: 106dc53db80d64efe9fc3bd1d2d9cd96, type: 3}
+  m_PrefabInstance: {fileID: 2109365558208059591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &6839459697512042422
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860655983015903882}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.011425581, y: 0.008199318, z: 0.005735314}
+  m_Center: {x: 0.000028808368, y: -0.00023355272, z: 0.0028543954}

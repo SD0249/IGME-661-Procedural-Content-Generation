@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
+  m_Name: FloorTrap_Spikes
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
+  prefab: {fileID: 6085982115033013835, guid: 7921a4a7f4a1d4921ab59923e6662a50, type: 3}
+  north: 2
+  west: 2
+  south: 2
+  east: 2
+  weight: 5

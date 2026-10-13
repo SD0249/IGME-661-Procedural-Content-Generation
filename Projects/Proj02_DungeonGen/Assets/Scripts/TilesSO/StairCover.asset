@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
+  m_Name: StairCover
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
+  prefab: {fileID: 2752339583683930606, guid: 96f8fcfbb3c3c468aaef35a279c8ad27, type: 3}
+  north: 0
+  west: 0
+  south: 0
+  east: 0
+  localHeightLevel: 0
+  weight: 1
