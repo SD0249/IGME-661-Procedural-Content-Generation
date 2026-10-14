@@ -4,6 +4,7 @@ using UnityEngine;
 public class DungeonManager : MonoBehaviour
 {
     public GameObject floorPrefab; // Prefab with Generator script attached
+    public Transform playerTransform;
     public float floorHeightOffset = 100f; // Matching 100x100x100 tile scale
     
     private Dictionary<int, Generator> floors = new Dictionary<int, Generator>();
@@ -44,6 +45,9 @@ public class DungeonManager : MonoBehaviour
         floorGenerator.Generate(floorIndex, entrancePos);
 
         floors.Add(floorIndex, floorGenerator);
+
+        // Move the scene player to entrance
+        MovePlayerToPosition(floorGenerator.GetWorldPositionOfCell(entrancePos));
     }
 
     void UpdateFloorStates()
@@ -56,5 +60,19 @@ public class DungeonManager : MonoBehaviour
             // Keep only current and adjacent floor active
             gen.gameObject.SetActive(Mathf.Abs(idx - currentFloorIndex) <= 1);
         }
+    }
+
+    void MovePlayerToPosition(Vector3 targetPosition)
+    {
+        if (playerTransform == null) return;
+
+        // Disable CharacterController briefly during teleport so physics doesn't block move
+        CharacterController cc = playerTransform.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+
+        // Move position
+        playerTransform.position = targetPosition;
+
+        if (cc != null) cc.enabled = true;
     }
 }

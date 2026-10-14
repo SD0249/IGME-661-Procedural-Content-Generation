@@ -44,14 +44,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d0482fdace1d459e881902ba2867847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Generator
-  gridSize: {x: 15, y: 15}
-  tileSize: 2
+  gridSize: {x: 10, y: 10}
+  tileSize: 6
   tiles:
-  - {fileID: 11400000, guid: c21b1eba75b1b46a0b25cb5d7e6f6885, type: 2}
-  - {fileID: 11400000, guid: 7c42397e4bba547688c3329e0d6dad5b, type: 2}
-  - {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
-  - {fileID: 11400000, guid: b1dd82511775943e3a5330d5e1caf742, type: 2}
-  - {fileID: 11400000, guid: 04b1c3f9f285a4a7cae973af307bb7fd, type: 2}
-  stairDownTile: {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
-  stairUpTile: {fileID: 11400000, guid: 4492414aea7e3445f8561bc62070e3ab, type: 2}
-  baseFloorPrefab: {fileID: 5667404845841447994, guid: 708f19099163b4fb0b9fd23864fe8691, type: 3}
+  - {fileID: 11400000, guid: 12639a950472e46189abac1bcb206002, type: 2}
+  - {fileID: 11400000, guid: cf547e3fd97f74bf1bd397672de0abf5, type: 2}
+  - {fileID: 11400000, guid: e7431402a15cc483e9f9ede071e41cf1, type: 2}
+  - {fileID: 11400000, guid: a6fbc3b6c35fc4ca79f7629d17e0d983, type: 2}
+  stairDownPrefab: {fileID: 4565878688797034741, guid: 6bbca9ad5230249a18a154a6483dad55, type: 3}
+  stairUpPrefab: {fileID: 4565878688797034741, guid: 6bbca9ad5230249a18a154a6483dad55, type: 3}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
   prefab: {fileID: 4941708708829242082, guid: af5956c378fcd42f9970345b5ad7d392, type: 3}
   north: 1
-  west: 2
+  west: 1
   south: 2
   east: 2
   localHeightLevel: 0
