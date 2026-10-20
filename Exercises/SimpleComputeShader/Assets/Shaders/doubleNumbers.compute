@@ -1,0 +1,15 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// arrays for input and output showing that only one is R&W
+StructuredBuffer<int> InputArray;
+RWStructuredBuffer<int> OutputArray;
+
+// 8 is shown because our input will be a multiple of 8
+[numthreads(8,1,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    // doubling a number is a single dimensional thing and so we only use the x dimension
+    int x = id.x;
+    OutputArray[x] = InputArray[x] * 2;
+}
