@@ -11,8 +11,6 @@ public class DungeonTile : ScriptableObject
     public TileType south;
     public TileType east;
 
-    public int localHeightLevel = 0; // 0 = Ground, 1 = Raised(something like stair case)
-
     // In a tile type, there could be various tiles that are allowed.
     // Weight is used to controll how much a certain tile will appear when that tile type is chosen
     [Range(1, 100)]
@@ -41,8 +39,8 @@ public class DungeonTile : ScriptableObject
 // Types of tiles that can be placed
 public enum TileType
 {
-    EMPTY,   // Out of bounds space 
-    WALL,   // Solid flat wall face
-    OPEN,   // Walkable space
-    OPEN_L1 // Open walkable space at elevated height
+    EMPTY,      // Out of bounds space 
+    WALL,       // Solid flat wall face
+    CONNECTOR,  // Doorway or archway linking separate rooms
+    FLOOR       // Open interior floor
 }
