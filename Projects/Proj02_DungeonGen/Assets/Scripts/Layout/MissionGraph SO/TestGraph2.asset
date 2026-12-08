@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6b1bbd3d8d3484eb880288ce7fb1d1, type: 3}
+  m_Name: TestGraph2
+  m_EditorClassIdentifier: Assembly-CSharp::MissionGraph
+  nodes:
+  - roomName: Start_0
+    roomSize: {x: 1, y: 1}
+    gizmoColor: {r: 0, g: 0.3921569, b: 0, a: 1}
+    connectedNodeIndices: 01000000
+  - roomName: Fight Monsters_1
+    roomSize: {x: 2, y: 1}
+    gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+    connectedNodeIndices: 02000000
+  - roomName: Explore_2
+    roomSize: {x: 2, y: 1}
+    gizmoColor: {r: 0.5803922, g: 0, b: 0.8274511, a: 1}
+    connectedNodeIndices: 030000000400000005000000
+  - roomName: Sneak Past Guard_3
+    roomSize: {x: 1, y: 2}
+    gizmoColor: {r: 0, g: 1, b: 1, a: 1}
+    connectedNodeIndices: 0600000007000000
+  - roomName: Defeat Guard_4
+    roomSize: {x: 2, y: 2}
+    gizmoColor: {r: 0, g: 0, b: 0.5450981, a: 1}
+    connectedNodeIndices: 08000000
+  - roomName: Find Hidden Passage_5
+    roomSize: {x: 2, y: 1}
+    gizmoColor: {r: 0.6537768, g: 0.48313457, b: 0.7264151, a: 1}
+    connectedNodeIndices: 09000000
+  - roomName: Steal Magic Ring_6
+    roomSize: {x: 1, y: 1}
+    gizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    connectedNodeIndices: 
+  - roomName: Pick Lock_7
+    roomSize: {x: 1, y: 1}
+    gizmoColor: {r: 1, g: 0.5490196, b: 0, a: 1}
+    connectedNodeIndices: 0a000000
+  - roomName: Retrieve Key_8
+    roomSize: {x: 1, y: 1}
+    gizmoColor: {r: 0.16820934, g: 0.7924528, b: 0.69184035, a: 1}
+    connectedNodeIndices: 0a000000
+  - roomName: Retrieve Health Potion_9
+    roomSize: {x: 1, y: 1}
+    gizmoColor: {r: 0.9433962, g: 0.4227483, b: 0.8113581, a: 1}
+    connectedNodeIndices: 
+  - roomName: Retrieve Treasure_10
+    roomSize: {x: 2, y: 3}
+    gizmoColor: {r: 0.94509804, g: 0.46727115, b: 0.4235294, a: 1}
+    connectedNodeIndices: 
