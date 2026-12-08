@@ -39,7 +39,7 @@ public class DungeonTile : ScriptableObject
 // Types of tiles that can be placed
 public enum TileType
 {
-    EMPTY,      // Out of bounds space 
+    EMPTY,      // Out of bounds space                          s
     WALL,       // Solid flat wall face
     CONNECTOR,  // Doorway or archway linking separate rooms
     FLOOR       // Open interior floor
