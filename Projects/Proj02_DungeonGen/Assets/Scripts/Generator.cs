@@ -81,7 +81,7 @@ public class Generator : MonoBehaviour
 
                 // Filter rotated tiles - it should match all 4 required edge sockets
                 List<RotatedTiles> validTiles = new List<RotatedTiles>();
-                foreach(RotatedTiles candidate in allRotatedTiles)
+                foreach(RotatedTiles candidate in expandedTiles)
                 {
                     if(candidate.GetTileType(0) == requiredSides[0] &&
                        candidate.GetTileType(1) == requiredSides[1] &&

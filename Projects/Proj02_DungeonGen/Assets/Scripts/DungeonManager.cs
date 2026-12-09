@@ -42,7 +42,7 @@ public class DungeonManager : MonoBehaviour
         newFloorObj.name = $"Floor_{floorIndex}";
 
         Generator floorGenerator = newFloorObj.GetComponent<Generator>();
-        floorGenerator.Generate(floorIndex, entrancePos);
+        // floorGenerator.Generate(floorIndex, entrancePos);
 
         floors.Add(floorIndex, floorGenerator);
 
