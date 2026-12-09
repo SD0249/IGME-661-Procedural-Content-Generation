@@ -8,88 +8,146 @@ public class Generator : MonoBehaviour
     public float tileSize = 30f;   // Total world width/length of ONE 3x3 room prefab
     public List<DungeonTile> tiles; // Contains Room SOs 
 
-    public GameObject stairDownPrefab; 
-    public GameObject stairUpPrefab;  
-
     private List<RotatedTiles> expandedTiles = new List<RotatedTiles>();
     private WFCNode[,] grid;
     private int currentFloorIndex;
-    
+
+    public GameObject stairDownPrefab; 
+    public GameObject stairUpPrefab;  
     private Vector2Int exitStairGridPos;
     public Vector2Int ExitStairGridPos => exitStairGridPos;
 
-    public void Generate(int floorIndex, Vector2Int entrancePos) 
-    {
-        currentFloorIndex = floorIndex;
+    public MissionGraph missionGraph;
+    public int minFillerRooms = 1;
+    public int maxFillerRooms = 2;
+    public int bonusSideRooms = 2;
 
+    private FloorLayoutBuilder layoutBuilder;
+
+    public void GenerateFromMissionGraph(Vector2Int entrancePos)
+    {
+        layoutBuilder = new FloorLayoutBuilder(gridSize, minFillerRooms, maxFillerRooms, bonusSideRooms);
+
+        // Attempt generating layout for 30 times
+        bool layoutSuccess = false;
+        for(int attempt = 0; attempt < 30; attempt++)
+        {
+            if(layoutBuilder.BuildLayout(missionGraph, entrancePos))
+            {
+                layoutSuccess = true;
+                break;
+            }
+        }
+
+        if(!layoutSuccess)
+        {
+            Debug.LogWarning("Failed to place all rooms. Increase grid size");
+            return;
+        }
+
+        // Locally build with WFC according to the layout
+        InitializeConstrainedGrid();    // Populate potential tile candidates to each node on Grid
+        GenerateDungeon();              // Perform WFC locally and designate tiles 
+    }
+
+    private void InitializeConstrainedGrid()
+    {
+        // Build rotated tile pool
         BuildExpandedTilesList();
-        IntializeGrid();
 
-        GenerateDungeon();
-
-        // Replace entrance and exit rooms
-        PlaceStairsPostWFC(entrancePos, stairDownPrefab);
-        
-        exitStairGridPos = GetRandomExitPos(entrancePos);
-        PlaceStairsPostWFC(exitStairGridPos, stairUpPrefab);
-    }
-
-    void BuildExpandedTilesList()
-    {
-        expandedTiles.Clear();
-
-        foreach(DungeonTile tile in tiles)
-        {
-            if (tile == null) continue;
-
-            // Check for symmetry - if symmetric don't need to add varients 
-            if(tile.north == tile.east && tile.east == tile.south && tile.south == tile.west)
-            {
-                expandedTiles.Add(new RotatedTiles(tile, 0));
-            }
-            else
-            {
-                for(int r = 0; r < 4; r++)
-                {
-                    expandedTiles.Add(new RotatedTiles(tile, r));
-                }
-            }
-        }
-    }
-
-    void IntializeGrid()
-    {
         grid = new WFCNode[gridSize.x, gridSize.y];
+
+        // Direction order matching tile sockets
+        Vector2Int[] sideOffsets =
+        {
+            new Vector2Int(0, 1),   // 0: North
+            new Vector2Int(-1, 0),  // 1: West
+            new Vector2Int(0, -1),  // 2: South
+            new Vector2Int(1, 0)    // 3: East
+        };
+
+        // For each cell/node, check what tile is needed
         for(int x = 0; x < gridSize.x; x++)
         {
             for(int y = 0; y < gridSize.y; y++)
             {
-                grid[x,y] = new WFCNode(new Vector2Int(x, y), expandedTiles);
-            }
+                Vector2Int pos = new Vector2Int(x,y);
+                TileType[] requiredSides = new TileType[4];
+
+                for(int side = 0; side < 4; side++)
+                {
+                    requiredSides[side] = GetRequiredEdgeType(layoutBuilder, pos, pos + sideOffsets[side]);
+                }
+
+                // Filter rotated tiles - it should match all 4 required edge sockets
+                List<RotatedTiles> validTiles = new List<RotatedTiles>();
+                foreach(RotatedTiles candidate in allRotatedTiles)
+                {
+                    if(candidate.GetTileType(0) == requiredSides[0] &&
+                       candidate.GetTileType(1) == requiredSides[1] &&
+                       candidate.GetTileType(2) == requiredSides[2] &&
+                       candidate.GetTileType(3) == requiredSides[3])
+                    {
+                        validTiles.Add(candidate);
+                    }
+                }
+
+                if(validTiles.Count == 0)
+                {
+                    Debug.LogWarning($"No tile prefab matches required sockets at position ({x}, {y})." + 
+                                    $"Required Tile: N = {requiredSides[0]}, W = {requiredSides[1]}, S = {requiredSides[2]}, E = {requiredSides[3]}");
+                }
+
+                grid[x, y] = new WFCNode(pos, validTiles);
+            } 
         }
     }
 
-    Vector2Int GetRandomExitPos(Vector2Int entrance)
+    // Dependent on room ID, position's tile type is defined
+    private TileType GetRequiredEdgeType(FloorLayoutBuilder layout, Vector2Int pos, Vector2Int neighborPos)
     {
-        List<Vector2Int> candidates = new List<Vector2Int>();
-        float minDistance = gridSize.x * 0.5f;
+        int cellVal = layout.RoomGrid[pos.x, pos.y];
 
-        for(int x = 0; x < gridSize.x; x++)
+        // Out of bounds neighbors act as void space
+        if(neighborPos.x < 0 || neighborPos.y < 0 || neighborPos.x >= gridSize.x || neighborPos.y >= gridSize.y)
         {
-            for(int y = 0; y < gridSize.y; y++)
-            {
-                Vector2Int candidatePos = new Vector2Int(x, y);
-                if (Vector2Int.Distance(candidatePos, entrance) >= minDistance)
-                {
-                    candidates.Add(candidatePos);
-                }
-            }
+            return cellVal == 0 ? TileType.EMPTY : TileType.WALL;
         }
 
-        if (candidates.Count > 0)
-            return candidates[Random.Range(0, candidates.Count)];
-        
-        return new Vector2Int(gridSize.x - 1, gridSize.y - 1);
+        int neighborVal = layout.RoomGrid[neighborPos.x, neighborPos.y];
+
+        // If empty void - connects to other void cell as EMPTY or room corridor as WALL
+        if(cellVal == 0)
+        {
+            return neighborVal == 0 ? TileType.EMPTY : TileType.WALL;
+        }
+
+        // If room or corridor cell touching empty void 
+        if(neighborVal == 0)
+        {
+            return TileType.WALL;
+        }
+
+        // Two cells inside the same room 
+        if(cellVal > 0 && cellVal == neighborVal)
+        {
+            return TileType.FLOOR;
+        }
+
+        // Doorway edge
+        if(layout.HasDoorwayBetween(pos, neighborPos))
+        {
+            return TileType.CONNECTOR;
+        }
+
+        // Corridor to corridor link (if that happens)
+        if(cellVal == -1 && neighborVal == -1 && layout.HasCorridorBetween(pos, neighborPos))
+        {
+            return TileType.CONNECTOR;
+        }
+
+        // Unconnected room to room or corridor brushing past unrelated room 
+        return TileType.WALL;
     }
 
     void GenerateDungeon()
@@ -235,6 +293,80 @@ public class Generator : MonoBehaviour
         return true;
     }
 
+    public void GenerateFromWFC(int floorIndex, Vector2Int entrancePos) 
+    {
+        currentFloorIndex = floorIndex;
+
+        BuildExpandedTilesList();
+        IntializeGrid();
+
+        GenerateDungeon();
+
+        // Replace entrance and exit rooms
+        PlaceStairsPostWFC(entrancePos, stairDownPrefab);
+        
+        exitStairGridPos = GetRandomExitPos(entrancePos);
+        PlaceStairsPostWFC(exitStairGridPos, stairUpPrefab);
+    }
+
+    void BuildExpandedTilesList()
+    {
+        expandedTiles.Clear();
+
+        foreach(DungeonTile tile in tiles)
+        {
+            if (tile == null) continue;
+
+            // Check for symmetry - if symmetric don't need to add varients 
+            if(tile.north == tile.east && tile.east == tile.south && tile.south == tile.west)
+            {
+                expandedTiles.Add(new RotatedTiles(tile, 0));
+            }
+            else
+            {
+                for(int r = 0; r < 4; r++)
+                {
+                    expandedTiles.Add(new RotatedTiles(tile, r));
+                }
+            }
+        }
+    }
+
+    void IntializeGrid()
+    {
+        grid = new WFCNode[gridSize.x, gridSize.y];
+        for(int x = 0; x < gridSize.x; x++)
+        {
+            for(int y = 0; y < gridSize.y; y++)
+            {
+                grid[x,y] = new WFCNode(new Vector2Int(x, y), expandedTiles);
+            }
+        }
+    }
+
+    Vector2Int GetRandomExitPos(Vector2Int entrance)
+    {
+        List<Vector2Int> candidates = new List<Vector2Int>();
+        float minDistance = gridSize.x * 0.5f;
+
+        for(int x = 0; x < gridSize.x; x++)
+        {
+            for(int y = 0; y < gridSize.y; y++)
+            {
+                Vector2Int candidatePos = new Vector2Int(x, y);
+                if (Vector2Int.Distance(candidatePos, entrance) >= minDistance)
+                {
+                    candidates.Add(candidatePos);
+                }
+            }
+        }
+
+        if (candidates.Count > 0)
+            return candidates[Random.Range(0, candidates.Count)];
+        
+        return new Vector2Int(gridSize.x - 1, gridSize.y - 1);
+    }
+
     void SpawnPrefabs()
     {
         float halfTile = tileSize * 0.5f;
@@ -269,7 +401,7 @@ public class Generator : MonoBehaviour
         if (stairPrefab == null || !IsValidGridPos(pos)) return;
 
         // Find existing room object at this coordinate
-        Transform existingRoom = transform.Find($"Possible Location: {pos.x}_{pos.y}");
+        Transform existingRoom = transform.Find($"Room Location: {pos.x}_{pos.y}");
         if (existingRoom != null)
         {
             Vector3 posToUse = existingRoom.position;
