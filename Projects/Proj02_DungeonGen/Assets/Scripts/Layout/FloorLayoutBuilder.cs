@@ -25,6 +25,9 @@ public class FloorLayoutBuilder
     public int[,] RoomGrid { get; private set; }
     public List<RuntimeRoom> AllRooms { get; private set; } = new List<RuntimeRoom>();
 
+    public HashSet<string> DoorwayEdges { get; private set; } = new HashSet<string>();   // Helps to know where corridor is
+    public HashSet<string> CorridorEdges { get; private set; } = new HashSet<string>();  // Helps to know whether there are two corridors passing right next to each other and wall placement should happen
+
     private Vector2Int gridSize;
     private int minFillerBetween = 1;
     private int maxFillerBetween = 2;
@@ -44,6 +47,7 @@ public class FloorLayoutBuilder
         // Initialize Room Grid and get rid of all previous rooms that have been stored
         RoomGrid = new int[gridSize.x, gridSize.y];
         AllRooms.Clear();
+        DoorwayEdges.Clear();
 
         // If inputs are not given well, do not build
         if(graph == null || graph.nodes.Count == 0) return false;
@@ -97,7 +101,7 @@ public class FloorLayoutBuilder
                 string pairKey = room.id < neighbor.id ? $"{room.id}_{neighbor.id}" : $"{neighbor.id}_{room.id}";
                 if(!carvedPairs.Contains(pairKey))
                 {
-                    PlaceCorridor(room.bounds.center, neighbor.bounds.center);
+                    PlaceCorridor(room, neighbor);  // Connect all room with its neighbors
                     carvedPairs.Add(pairKey);
                 }
             }
@@ -249,26 +253,176 @@ public class FloorLayoutBuilder
         return true;
     }
 
-    private void PlaceCorridor(Vector2 startFloat, Vector3 endFloat)
+    private void PlaceCorridor(RuntimeRoom roomA, RuntimeRoom roomB)
     {
-        Vector2Int current = new Vector2Int(Mathf.FloorToInt(startFloat.x), Mathf.FloorToInt(startFloat.y));
-        Vector2Int target = new Vector2Int(Mathf.FloorToInt(endFloat.x), Mathf.FloorToInt(endFloat.y));
+        Vector2Int start = new Vector2Int(
+            Mathf.FloorToInt(roomA.bounds.center.x),
+            Mathf.FloorToInt(roomA.bounds.center.y)
+        );
+        Vector2Int end = new Vector2Int(
+            Mathf.FloorToInt(roomB.bounds.center.x),
+            Mathf.FloorToInt(roomB.bounds.center.y)
+        );
 
-        // Walk horizontally then vertically
-        while(current.x != target.x)
+        // A* search on RoomGrid
+        Dictionary<Vector2Int, Vector2Int> cameFrom = new Dictionary<Vector2Int, Vector2Int>();
+        Dictionary<Vector2Int, int> costSoFar = new Dictionary<Vector2Int, int>();
+        List<Vector2Int> openSet = new List<Vector2Int> { start };
+
+        cameFrom[start] = start;
+        costSoFar[start] = 0;
+
+        Vector2Int[] direction = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+
+        while(openSet.Count > 0)
         {
-            if(RoomGrid[current.x, current.y] == 0) // If current cell is empty, assign it corridor
-                RoomGrid[current.x, current.y] = -1;
-            
-            current.x += (target.x > current.x) ? 1 : -1;   
+            // Pop node with lowest cost and apply manhattan heuristic
+            int bestIndex = 0;
+            int bestScore = costSoFar[openSet[0]] + Manhattan(openSet[0], end);
+            for(int i = 1; i < openSet.Count; i++)
+            {
+                int score = costSoFar[openSet[i]] + Manhattan(openSet[i], end);
+                if(score < bestScore)
+                {
+                    bestScore = score;
+                    bestIndex = i;
+                }
+            }
+
+            Vector2Int current = openSet[bestIndex];
+            openSet.RemoveAt(bestIndex);
+
+            if(current == end) break;
+
+            foreach(Vector2Int dir in direction)
+            {
+                Vector2Int next = current + dir;
+
+                // Stay inside 1 cell outer border
+                if(next.x < 1 || next.y < 1 || next.x >= gridSize.x - 1 || next.y >= gridSize.y - 1)
+                    continue;
+
+                int cellVal = RoomGrid[next.x, next.y];
+
+                // Block walking through any room other than roomA or roomB
+                if(cellVal > 0 && cellVal != roomA.id && cellVal != roomB.id) 
+                    continue;
+
+                int stepCost = GetStepCost(current, next, dir, cellVal, roomA.id, roomB.id);
+                int newCost = costSoFar[current] + stepCost;
+
+                if(!costSoFar.ContainsKey(next) || newCost < costSoFar[next])
+                {
+                    costSoFar[next] = newCost;
+                    cameFrom[next] = current;
+                    if(!openSet.Contains(next)) openSet.Add(next);
+                }
+            }
         }
 
-        while(current.y != target.y)
-        {
-            if(RoomGrid[current.x, current.y] == 0)
-                RoomGrid[current.x, current.y] = -1;
+        // Reconstruct path and update cell ids
+        if(!cameFrom.ContainsKey(end)) return;
 
-            current.y += (target.y > current.y) ? 1 : -1;
+        Vector2Int trace = end;
+        while(trace != start)
+        {
+            Vector2Int prev = cameFrom[trace];
+
+            // If this cell is empty, register it as corridor
+            if(RoomGrid[trace.x, trace.y] == 0)
+            {
+                RoomGrid[trace.x, trace.y] = -1;
+            }
+            if(RoomGrid[prev.x, prev.y] == 0)
+            {
+                RoomGrid[prev.x, prev.y] = -1;
+            }
+
+            int valA = RoomGrid[trace.x, trace.y];
+            int valB = RoomGrid[prev.x, prev.y];
+
+            // If one side is a room and other side is corridor or different room, this edge should be a doorway
+            if((valA > 0 && valB == -1) || (valB > 0 && valA == -1) || (valA > 0 && valB > 0 && valA != valB))
+            {
+                RegisterDoorway(trace, prev);
+            }
+            else if(valA == -1 && valB == -1)   // Corridors right next to each other!
+            {
+                RegisterCorridorEdge(trace, prev);
+            }
+
+            trace = prev;
         }
+    }
+
+    private int GetStepCost(Vector2Int current, Vector2Int next, Vector2Int moveDir, int nextCellVal, int roomAId, int roomBId)
+    {
+        // Stepping inside start/goal room or reusing an existing corridor is cheap
+        if(nextCellVal != 0) return 1;
+
+        // Check perpendicular neighbors of next to prevent wider than 1 corridor
+        Vector2Int perpendicularA = new Vector2Int(-moveDir.y, moveDir.x);
+        Vector2Int perpendicularB = new Vector2Int(moveDir.y, -moveDir.x);
+
+        bool touchesCorridorSideways = IsCorridor(next + perpendicularA) || IsCorridor(next + perpendicularB);
+
+        // If so apply heavy penalty to prevent above issue (stepping inside another room)
+        if(touchesCorridorSideways) return 30;
+
+        // Also try and avoid making path along outerwalls of unrelated rooms
+        Vector2Int[] direction = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+
+        foreach(Vector2Int dir in direction)
+        {
+            Vector2Int adj = next + dir;
+            if(adj.x >= 0 && adj.y >= 0 && adj.x < gridSize.x && adj.y < gridSize.y)
+            {
+                int adjVal = RoomGrid[adj.x, adj.y];
+                if(adjVal > 0 && adjVal != roomAId && adjVal != roomBId)
+                {
+                    return 12;
+                }
+            }
+        }
+
+        return 4;   // Normal empty space cost
+    }
+
+    private bool IsCorridor(Vector2Int pos)
+    {
+        if(pos.x < 0 || pos.y < 0 || pos.x >= gridSize.x || pos.y >= gridSize.y) return false;  // No need to check
+        return RoomGrid[pos.x, pos.y] == -1;   // Check whether it is corridor by id
+    }
+
+    private int Manhattan(Vector2Int a, Vector2Int b)
+    {
+        return Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y);
+    }
+
+    public bool HasCorridorBetween(Vector2Int a, Vector2Int b)
+    {
+        return CorridorEdges.Contains(GetEdgeKey(a, b));
+    }
+
+    public bool HasDoorwayBetween(Vector2Int a, Vector2Int b)
+    {
+        return DoorwayEdges.Contains(GetEdgeKey(a,b));
+    }
+
+    private void RegisterCorridorEdge(Vector2Int a, Vector2Int b)
+    {
+        CorridorEdges.Add(GetEdgeKey(a, b));
+    }
+
+    private void RegisterDoorway(Vector2Int a, Vector2Int b)
+    {
+        DoorwayEdges.Add(GetEdgeKey(a, b));
+    }
+
+    private string GetEdgeKey(Vector2Int a, Vector2Int b)
+    {
+        return (a.x < b.x || (a.x == b.x && a.y < b.y)) 
+            ? $"{a.x}, {a.y}|{b.x}, {b.y}"
+            : $"{b.x}, {b.y}|{a.x}, {a.y}";
     }
 }

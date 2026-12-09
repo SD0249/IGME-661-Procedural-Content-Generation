@@ -72,5 +72,45 @@ public class LayoutTester : MonoBehaviour
                 }
             }
         }
+
+        // Draw green spheres on doorway edges
+        Gizmos.color = Color.green;
+        foreach (string edgeKey in builder.DoorwayEdges)
+        {
+            if (TryParseEdgeMidpoint(edgeKey, out Vector3 midpoint, out _, out _))
+            {
+                Gizmos.DrawSphere(midpoint, cellVisualSize * 0.22f);
+            }
+        }
+
+        // Draw yellow lines if there needs to be walls between corridors
+        Gizmos.color = Color.yellow;
+        foreach (string edgeKey in builder.CorridorEdges)
+        {
+            if (TryParseEdgeMidpoint(edgeKey, out _, out Vector3 worldA, out Vector3 worldB))
+            {
+                Gizmos.DrawLine(worldA + Vector3.up * 0.3f, worldB + Vector3.up * 0.3f);
+            }
+        }
+    }
+
+    private bool TryParseEdgeMidpoint(string edgeKey, out Vector3 midpoint, out Vector3 worldA, out Vector3 worldB)
+    {
+        midpoint = worldA = worldB = Vector3.zero;
+        string[] pair = edgeKey.Split('|');
+        if (pair.Length != 2) return false;
+
+        string[] aCoords = pair[0].Split(',');
+        string[] bCoords = pair[1].Split(',');
+
+        int ax = int.Parse(aCoords[0]);
+        int ay = int.Parse(aCoords[1]);
+        int bx = int.Parse(bCoords[0]);
+        int by = int.Parse(bCoords[1]);
+
+        worldA = transform.position + new Vector3(ax * cellVisualSize, 0f, ay * cellVisualSize);
+        worldB = transform.position + new Vector3(bx * cellVisualSize, 0f, by * cellVisualSize);
+        midpoint = (worldA + worldB) * 0.5f + Vector3.up * 0.3f;
+        return true;
     }
 }
