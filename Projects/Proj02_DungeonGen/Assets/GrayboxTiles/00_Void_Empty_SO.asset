@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
+  m_Name: 00_Void_Empty_SO
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
+  prefab: {fileID: 1567426154018308247, guid: 196d6ebdb76b34904acdbe6ee387c5d9, type: 3}
+  north: 0
+  west: 0
+  south: 0
+  east: 0
+  weight: 10
+  spawnYOffset: 0

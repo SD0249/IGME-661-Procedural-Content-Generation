@@ -4,7 +4,7 @@ using System.Linq;
 
 public class Generator : MonoBehaviour
 {
-    public Vector2Int gridSize = new Vector2Int(10, 10); 
+    public Vector2Int gridSize = new Vector2Int(32, 32); 
     public float tileSize = 30f;   // Total world width/length of ONE 3x3 room prefab
     public List<DungeonTile> tiles; // Contains Room SOs 
 
@@ -24,6 +24,12 @@ public class Generator : MonoBehaviour
 
     private FloorLayoutBuilder layoutBuilder;
 
+    void Start()
+    {
+        GenerateFromMissionGraph(new Vector2Int(gridSize.x / 2, 2));   
+    }
+
+
     public void GenerateFromMissionGraph(Vector2Int entrancePos)
     {
         layoutBuilder = new FloorLayoutBuilder(gridSize, minFillerRooms, maxFillerRooms, bonusSideRooms);
@@ -35,6 +41,8 @@ public class Generator : MonoBehaviour
             if(layoutBuilder.BuildLayout(missionGraph, entrancePos))
             {
                 layoutSuccess = true;
+                // Display status on console
+                Debug.Log($"Layout build success on attempt {attempt + 1} with a total of {layoutBuilder.AllRooms.Count} rooms.");
                 break;
             }
         }
@@ -116,10 +124,10 @@ public class Generator : MonoBehaviour
 
         int neighborVal = layout.RoomGrid[neighborPos.x, neighborPos.y];
 
-        // If empty void - connects to other void cell as EMPTY or room corridor as WALL
+        // If empty void - connects to other void cell as EMPTY 
         if(cellVal == 0)
         {
-            return neighborVal == 0 ? TileType.EMPTY : TileType.WALL;
+            return TileType.EMPTY;
         }
 
         // If room or corridor cell touching empty void 
@@ -255,7 +263,15 @@ public class Generator : MonoBehaviour
 
             foreach (RotatedTiles sourceOption in source.possibleTiles)
             {
-                if (sourceOption.GetTileType(dirIndex) == targetOption.GetTileType(targetOppositeDir))
+                TileType sourceEdge = sourceOption.GetTileType(dirIndex);
+                TileType targetEdge = targetOption.GetTileType(targetOppositeDir);
+
+                // Allow wall to sit next to empty space
+                bool isMatch = (sourceEdge == targetEdge) || 
+                (sourceEdge == TileType.WALL && targetEdge == TileType.EMPTY) || 
+                (sourceEdge == TileType.EMPTY && targetEdge == TileType.WALL);
+
+                if(isMatch)
                 {
                     isCompatible = true;
                     break;
@@ -390,6 +406,15 @@ public class Generator : MonoBehaviour
 
                         GameObject roomInstance = Instantiate(baseTile.prefab, spawnPos, rotation, transform);
                         roomInstance.name = $"Room Location: {x}_{y}";
+
+                        FloorLayoutBuilder.RuntimeRoom room = layoutBuilder.GetRoomAt(x, y);
+                        if (room != null)
+                        {
+                            foreach (MeshRenderer rend in roomInstance.GetComponentsInChildren<MeshRenderer>())
+                            {
+                                rend.material.color = room.debugColor;
+                            }
+                        }
                     }
                 }
             }

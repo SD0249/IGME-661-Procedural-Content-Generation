@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayoutTester
   graph: {fileID: 11400000, guid: 06cc66223b3e34a298d66ef13fa44c8a, type: 2}
-  gridSize: {x: 40, y: 40}
+  gridSize: {x: 50, y: 50}
   cellVisualSize: 5
   minFillerRooms: 1
   maxFillerRooms: 2

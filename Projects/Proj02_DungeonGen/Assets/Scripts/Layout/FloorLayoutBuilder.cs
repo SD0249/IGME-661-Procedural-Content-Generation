@@ -48,6 +48,7 @@ public class FloorLayoutBuilder
         RoomGrid = new int[gridSize.x, gridSize.y];
         AllRooms.Clear();
         DoorwayEdges.Clear();
+        CorridorEdges.Clear();
 
         // If inputs are not given well, do not build
         if(graph == null || graph.nodes.Count == 0) return false;
@@ -147,6 +148,7 @@ public class FloorLayoutBuilder
                 for(int f = 0; f < fillerCount; f++)
                 {
                     RuntimeRoom filler = CreateRandomFillerRoom(nextId++, "Filler");
+                    filler.debugColor = Color.cyan;
                     AllRooms.Add(filler);
                     ConnectRooms(previous, filler);
                     previous = filler;
@@ -176,7 +178,12 @@ public class FloorLayoutBuilder
             new Vector2Int(1, 2),
             new Vector2Int(2, 1),
             new Vector2Int(2, 2),
-            new Vector2Int(2, 3)  
+            new Vector2Int(2, 3),
+            new Vector2Int(3, 2),
+            new Vector2Int(3, 3),
+            new Vector2Int(3, 4),
+            new Vector2Int(4, 3),
+            new Vector2Int(4, 4)
         };
 
         return new RuntimeRoom
@@ -424,5 +431,12 @@ public class FloorLayoutBuilder
         return (a.x < b.x || (a.x == b.x && a.y < b.y)) 
             ? $"{a.x}, {a.y}|{b.x}, {b.y}"
             : $"{b.x}, {b.y}|{a.x}, {a.y}";
+    }
+
+    public RuntimeRoom GetRoomAt(int x, int y) 
+    {
+        int id = RoomGrid[x, y];
+        if(id <= 0) return null;    // Exclude void and non rooms
+        return AllRooms.Find(room => room.id == id);
     }
 }
