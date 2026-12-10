@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
   m_Name: 07_Room_Door_Corner_B_SO
   m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
-  prefab: {fileID: 6216585291586846056, guid: c5984869458fb4513893f3fac73c2a94, type: 3}
+  prefab: {fileID: 1476562647577632535, guid: c5984869458fb4513893f3fac73c2a94, type: 3}
   north: 1
   west: 2
   south: 3

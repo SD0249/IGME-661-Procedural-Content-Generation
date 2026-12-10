@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 using System.Linq;
 
 public class Generator : MonoBehaviour
@@ -10,12 +11,17 @@ public class Generator : MonoBehaviour
 
     private List<RotatedTiles> expandedTiles = new List<RotatedTiles>();
     private WFCNode[,] grid;
-    private int currentFloorIndex;
+    public int currentFloorIndex = 1;
+    public string goalRoomName = "Retrieve Treasure_10";
+    private bool isStairCase = false;
+    private int coreRoomIndex = 0;
 
+    // -- These were eventually not used as prop placement was not handled
     public GameObject stairDownPrefab; 
     public GameObject stairUpPrefab;  
     private Vector2Int exitStairGridPos;
     public Vector2Int ExitStairGridPos => exitStairGridPos;
+    // --
 
     public MissionGraph missionGraph;
     public int minFillerRooms = 1;
@@ -24,14 +30,35 @@ public class Generator : MonoBehaviour
 
     private FloorLayoutBuilder layoutBuilder;
 
+    public PlayerController player;
+
     void Start()
     {
         GenerateFromMissionGraph(new Vector2Int(gridSize.x / 2, 2));   
     }
 
+    void Update()
+    {
+        if(isStairCase || player == null || layoutBuilder == null) return;
+
+        // press Enter to cycle through MissionGraph rooms for debug purpose
+        if (Keyboard.current != null &&
+            (Keyboard.current.enterKey.wasPressedThisFrame))
+        {
+            TeleportToNextCoreRoom();
+        }
+
+        GetPlayerLocation(out FloorLayoutBuilder.RuntimeRoom currentRoom);
+        if (currentRoom != null &&
+            string.Equals(currentRoom.name, goalRoomName, System.StringComparison.OrdinalIgnoreCase))
+        {
+            AdvanceToNextFloor();
+        }
+    }
 
     public void GenerateFromMissionGraph(Vector2Int entrancePos)
     {
+        ClearDungeon();
         layoutBuilder = new FloorLayoutBuilder(gridSize, minFillerRooms, maxFillerRooms, bonusSideRooms);
 
         // Attempt generating layout for 30 times
@@ -56,6 +83,7 @@ public class Generator : MonoBehaviour
         // Locally build with WFC according to the layout
         InitializeConstrainedGrid();    // Populate potential tile candidates to each node on Grid
         GenerateDungeon();              // Perform WFC locally and designate tiles 
+        SpawnPlayerInStartRoom();
     }
 
     private void InitializeConstrainedGrid()
@@ -309,22 +337,6 @@ public class Generator : MonoBehaviour
         return true;
     }
 
-    public void GenerateFromWFC(int floorIndex, Vector2Int entrancePos) 
-    {
-        currentFloorIndex = floorIndex;
-
-        BuildExpandedTilesList();
-        IntializeGrid();
-
-        GenerateDungeon();
-
-        // Replace entrance and exit rooms
-        PlaceStairsPostWFC(entrancePos, stairDownPrefab);
-        
-        exitStairGridPos = GetRandomExitPos(entrancePos);
-        PlaceStairsPostWFC(exitStairGridPos, stairUpPrefab);
-    }
-
     void BuildExpandedTilesList()
     {
         expandedTiles.Clear();
@@ -346,6 +358,105 @@ public class Generator : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void ClearDungeon()
+    {
+        for(int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Destroy(transform.GetChild(i).gameObject);
+        }
+    }
+
+    private void SpawnPlayerInStartRoom()
+    {
+        if (player == null || layoutBuilder == null || layoutBuilder.AllRooms.Count == 0)
+            return;
+
+        coreRoomIndex = 0;
+        TeleportToRoom(layoutBuilder.AllRooms[0]);
+    }
+
+    private void TeleportToRoom(FloorLayoutBuilder.RuntimeRoom targetRoom)
+    {
+        if (player == null || targetRoom == null) return;
+
+        Vector3 spawnWorldPos = transform.position + new Vector3(
+            targetRoom.bounds.center.x * tileSize,
+            1.0f,
+            targetRoom.bounds.center.y * tileSize
+        );
+
+        player.TeleportTo(spawnWorldPos);
+    }
+
+    public void TeleportToNextCoreRoom()    // For debug purposes to cut down traversing time
+    {
+        if (layoutBuilder == null || missionGraph == null || missionGraph.nodes.Count == 0)
+            return;
+
+        int coreCount = Mathf.Min(missionGraph.nodes.Count, layoutBuilder.AllRooms.Count);
+        coreRoomIndex = (coreRoomIndex + 1) % coreCount;
+
+        FloorLayoutBuilder.RuntimeRoom nextCore = layoutBuilder.AllRooms[coreRoomIndex];
+        Debug.Log($"Teleported to next core room {coreRoomIndex}: {nextCore.name}");
+        TeleportToRoom(nextCore);
+    }
+
+    public Vector3 GetWorldPositionOfCell(Vector2Int gridPos)
+    {
+        float halfTile = tileSize * 0.5f;
+        return transform.position + new Vector3(
+            (gridPos.x * tileSize) + halfTile, 
+            1.0f, // +1.0f Y-offset prevents clipping into floor collider
+            (gridPos.y * tileSize) + halfTile
+        );
+    }
+
+    public Vector2Int WorldToGridPos(Vector3 worldPos)
+    {
+        Vector3 local = worldPos - transform.position;
+        int x = Mathf.FloorToInt(local.x / tileSize);
+        int y = Mathf.FloorToInt(local.z / tileSize);
+        return new Vector2Int(x, y);
+    }
+
+    public string GetPlayerLocation(out FloorLayoutBuilder.RuntimeRoom room)
+    {
+        room = null;
+        if(player == null || layoutBuilder == null) return "";
+
+        Vector2Int gridPos = WorldToGridPos(player.transform.position);
+        return layoutBuilder.GetLocationDisplayName(gridPos.x, gridPos.y, out room);
+    }
+
+    public void AdvanceToNextFloor()
+    {
+        if(isStairCase) return;
+        isStairCase = true;
+
+        currentFloorIndex++;
+        Debug.Log($"Advancing to Floor {currentFloorIndex}");
+        GenerateFromMissionGraph(new Vector2Int(gridSize.x / 2, 2));
+
+        isStairCase = false;
+    }
+
+    // Not Used currently - in previous project
+    public void GenerateFromWFC(int floorIndex, Vector2Int entrancePos) 
+    {
+        currentFloorIndex = floorIndex;
+
+        BuildExpandedTilesList();
+        IntializeGrid();
+
+        GenerateDungeon();
+
+        // Replace entrance and exit rooms
+        PlaceStairsPostWFC(entrancePos, stairDownPrefab);
+        
+        exitStairGridPos = GetRandomExitPos(entrancePos);
+        PlaceStairsPostWFC(exitStairGridPos, stairUpPrefab);
     }
 
     void IntializeGrid()
@@ -437,15 +548,5 @@ public class Generator : MonoBehaviour
             GameObject stairObj = Instantiate(stairPrefab, posToUse, rotToUse, transform);
             stairObj.name = $"Stair Position: {pos.x}_{pos.y}";
         }
-    }
-
-    public Vector3 GetWorldPositionOfCell(Vector2Int gridPos)
-    {
-        float halfTile = tileSize * 0.5f;
-        return transform.position + new Vector3(
-            (gridPos.x * tileSize) + halfTile, 
-            1.0f, // +1.0f Y-offset prevents clipping into floor collider
-            (gridPos.y * tileSize) + halfTile
-        );
     }
 }

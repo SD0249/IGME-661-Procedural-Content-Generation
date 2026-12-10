@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
   m_Name: 00_Void_Empty_SO
   m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
-  prefab: {fileID: 1567426154018308247, guid: 196d6ebdb76b34904acdbe6ee387c5d9, type: 3}
+  prefab: {fileID: 1961648692313154033, guid: 196d6ebdb76b34904acdbe6ee387c5d9, type: 3}
   north: 0
   west: 0
   south: 0

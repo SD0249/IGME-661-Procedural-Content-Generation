@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
   m_Name: 02_Room_Wall_SO
   m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
-  prefab: {fileID: 5425616187207734668, guid: 466373d25ae2f490eb0cd8d8395f23c2, type: 3}
+  prefab: {fileID: 1298662470200085971, guid: 466373d25ae2f490eb0cd8d8395f23c2, type: 3}
   north: 1
   west: 3
   south: 3

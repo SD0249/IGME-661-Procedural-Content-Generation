@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fd25ba5341942baa6fb3a47e3f9c2a, type: 3}
+  m_Name: 13_Room_EndCap_TipDoor_SO
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonTile
+  prefab: {fileID: 703096876973864384, guid: edf95eb2c71de45f5b0cf5203d51722b, type: 3}
+  north: 1
+  west: 2
+  south: 1
+  east: 3
+  weight: 10
+  spawnYOffset: 0

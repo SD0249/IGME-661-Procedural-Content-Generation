@@ -148,6 +148,7 @@ public class FloorLayoutBuilder
                 for(int f = 0; f < fillerCount; f++)
                 {
                     RuntimeRoom filler = CreateRandomFillerRoom(nextId++, "Filler");
+                    filler.name = "Filler";
                     filler.debugColor = Color.cyan;
                     AllRooms.Add(filler);
                     ConnectRooms(previous, filler);
@@ -163,6 +164,7 @@ public class FloorLayoutBuilder
         {
             RuntimeRoom anchor = AllRooms[Random.Range(0, AllRooms.Count)];
             RuntimeRoom bonus = CreateRandomFillerRoom(nextId++, "BonusRoom");
+            bonus.name = "Bonus";
             bonus.debugColor = new Color(1f, 0.8f, 0.2f);  
             AllRooms.Add(bonus);
             ConnectRooms(anchor, bonus);
@@ -433,10 +435,25 @@ public class FloorLayoutBuilder
             : $"{b.x}, {b.y}|{a.x}, {a.y}";
     }
 
+    // ** Retrieving information from layout builder
     public RuntimeRoom GetRoomAt(int x, int y) 
     {
         int id = RoomGrid[x, y];
         if(id <= 0) return null;    // Exclude void and non rooms
         return AllRooms.Find(room => room.id == id);
+    }
+
+    public string GetLocationDisplayName(int x, int y, out RuntimeRoom room)
+    {
+        room = null;
+        if(RoomGrid == null || x < 0 || y < 0 || x >= gridSize.x || y >= gridSize.y) 
+            return "";
+
+        int id = RoomGrid[x, y];
+        if(id == -1) return "Corridor";
+        if(id <= 0) return "";
+
+        room = AllRooms.Find(r => r.id == id);
+        return room != null ? room.name : "";
     }
 }

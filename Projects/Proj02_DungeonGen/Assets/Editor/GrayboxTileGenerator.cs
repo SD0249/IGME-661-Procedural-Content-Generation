@@ -54,27 +54,27 @@ public class GrayboxTileGenerator : EditorWindow
             ("05_Room_Door_Straight",   TileType.CONNECTOR, TileType.FLOOR,     TileType.FLOOR,     TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
             ("06_Room_Door_Corner_A",   TileType.CONNECTOR, TileType.WALL,      TileType.FLOOR,     TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
             ("07_Room_Door_Corner_B",   TileType.WALL,      TileType.CONNECTOR, TileType.FLOOR,     TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
-            ("07b_Room_Door_Corner_Both", TileType.CONNECTOR, TileType.FLOOR, TileType.FLOOR, TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
+            ("08_Room_Door_Corner_Both", TileType.CONNECTOR, TileType.FLOOR, TileType.FLOOR, TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
 
             // Room End-Cap & Tube Doorways
-            ("08_Room_EndCap_1Door",    TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
-            ("08b_Room_EndCap_1Door_Mirror", TileType.CONNECTOR, TileType.FLOOR, TileType.WALL,      TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
-            ("09_Room_Tube_1Door",      TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
-            ("10_Room_Tube_2Door",      TileType.CONNECTOR, TileType.FLOOR,     TileType.CONNECTOR, TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
-            ("10b_Room_EndCap_TipDoor",    TileType.WALL,      TileType.CONNECTOR, TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
-            ("10b2_Room_EndCap_TipDoor_Mir", TileType.FLOOR,     TileType.WALL,  TileType.WALL,      TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
-            ("10c_Room_EndCap_2Door_A",    TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
-            ("10c2_Room_EndCap_2Door_Mir", TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL, TileType.FLOOR, new Color(0.35f, 0.45f, 0.6f)),
-            ("10d_Room_EndCap_2Door_B",    TileType.CONNECTOR, TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
-            ("10e_Room_Isolated_4Wall",    TileType.WALL,      TileType.WALL,      TileType.WALL,      TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
-            ("10f_Room_Tube_2Door_Mirror",   TileType.CONNECTOR, TileType.FLOOR, TileType.CONNECTOR, TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
+            ("09_Room_EndCap_1Door",    TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
+            ("10_Room_EndCap_1Door_Mirror", TileType.CONNECTOR, TileType.FLOOR, TileType.WALL,      TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
+            ("11_Room_Tube_1Door",      TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
+            ("12_Room_Tube_2Door",      TileType.CONNECTOR, TileType.FLOOR,     TileType.CONNECTOR, TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
+            ("13_Room_EndCap_TipDoor",    TileType.WALL,      TileType.CONNECTOR, TileType.WALL,      TileType.FLOOR,     new Color(0.35f, 0.45f, 0.6f)),
+            ("14_Room_EndCap_TipDoor_Mirror", TileType.FLOOR,     TileType.WALL,  TileType.WALL,      TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
+            ("15_Room_EndCap_2Door_A",    TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      TileType.CONNECTOR, new Color(0.35f, 0.45f, 0.6f)),
+            ("16_Room_EndCap_2Door_Mirror", TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL, TileType.FLOOR, new Color(0.35f, 0.45f, 0.6f)),
+            ("17_Room_EndCap_2Door_B",    TileType.CONNECTOR, TileType.CONNECTOR, TileType.FLOOR,     TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
+            ("18_Room_Isolated_4Wall",    TileType.WALL,      TileType.WALL,      TileType.WALL,      TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
+            ("19_Room_Tube_2Door_Mirror",   TileType.CONNECTOR, TileType.FLOOR, TileType.CONNECTOR, TileType.WALL,      new Color(0.35f, 0.45f, 0.6f)),
 
             // Corridors 
-            ("11_Corridor_DeadEnd",     TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
-            ("12_Corridor_Straight",    TileType.CONNECTOR, TileType.WALL,      TileType.CONNECTOR, TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
-            ("13_Corridor_Corner",      TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
-            ("14_Corridor_TJunction",   TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
-            ("15_Corridor_Cross",       TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, new Color(0.55f, 0.55f, 0.55f)),
+            ("20_Corridor_DeadEnd",     TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
+            ("21_Corridor_Straight",    TileType.CONNECTOR, TileType.WALL,      TileType.CONNECTOR, TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
+            ("22_Corridor_Corner",      TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL,      TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
+            ("23_Corridor_TJunction",   TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, TileType.WALL,      new Color(0.55f, 0.55f, 0.55f)),
+            ("24_Corridor_Cross",       TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, TileType.CONNECTOR, new Color(0.55f, 0.55f, 0.55f)),
         };
 
         List<DungeonTile> createdTiles = new List<DungeonTile>();
@@ -82,9 +82,9 @@ public class GrayboxTileGenerator : EditorWindow
         foreach (var def in definitions)
         {
             GameObject root = new GameObject(def.name);
-            bool isCorridor = def.name.StartsWith("11_") || def.name.StartsWith("12_") ||
-                              def.name.StartsWith("13_") || def.name.StartsWith("14_") ||
-                              def.name.StartsWith("15_");
+            bool isCorridor = def.name.StartsWith("20_") || def.name.StartsWith("21_") ||
+                              def.name.StartsWith("22_") || def.name.StartsWith("23_") ||
+                              def.name.StartsWith("24_");
 
             if (def.n != TileType.EMPTY)
             {
@@ -96,14 +96,14 @@ public class GrayboxTileGenerator : EditorWindow
                 floor.transform.localScale = new Vector3(tileSize, 0.5f, tileSize);
 
                 // Ceiling cap on corridors 
-                if (isCorridor)
-                {
-                    GameObject ceiling = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    ceiling.name = "CorridorCeiling";
-                    ceiling.transform.SetParent(root.transform);
-                    ceiling.transform.localPosition = new Vector3(0f, corridorWallHeight + 0.25f, 0f);
-                    ceiling.transform.localScale = new Vector3(tileSize, 0.5f, tileSize);
-                }
+                // if (isCorridor)
+                // {
+                //     GameObject ceiling = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                //     ceiling.name = "CorridorCeiling";
+                //     ceiling.transform.SetParent(root.transform);
+                //     ceiling.transform.localPosition = new Vector3(0f, corridorWallHeight + 0.25f, 0f);
+                //     ceiling.transform.localScale = new Vector3(tileSize, 0.5f, tileSize);
+                // }
 
                 // Build each of the 4 edges (0=N, 1=W, 2=S, 3=E)
                 TileType[] sides = { def.n, def.w, def.s, def.e };
@@ -114,6 +114,7 @@ public class GrayboxTileGenerator : EditorWindow
             }
 
             string prefabPath = $"{folderPath}/{def.name}.prefab";
+            AssetDatabase.DeleteAsset(prefabPath);                      // Make sure to delete stale objects
             GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             DestroyImmediate(root);
 
@@ -141,7 +142,7 @@ public class GrayboxTileGenerator : EditorWindow
         if (type == TileType.FLOOR || type == TileType.EMPTY) return;
 
         float activeWallHeight = isCorridor ? corridorWallHeight : roomWallHeight;
-        float activeThickness = isCorridor ? wallThickness * 1.8f : wallThickness;
+        float activeThickness = wallThickness;
 
         GameObject edgeHolder = new GameObject($"Edge_{sideIndex}_{type}");
         edgeHolder.transform.SetParent(parent);
